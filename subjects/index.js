@@ -96,6 +96,7 @@ window.SUBJECTS = [
     ],
     topics: [
       { id: "sa-trainer", group: "Trainer", name: "Mathe-SA-Trainer", blurb: "Kann ich alles? Musterbeispiele und Probe-SA zu Kap. 1, 3, 4, 5, 8", page: "subjects/mathe/pages/sa-trainer.html" },
+      { id: "formelbuch", group: "Trainer", name: "Formelbuch", blurb: "Alle Formeln für die SA, auch die aus früheren Jahren – zum Nachlesen und Abfragen", page: "subjects/mathe/pages/formelbuch.html" },
     ],
   },
   {

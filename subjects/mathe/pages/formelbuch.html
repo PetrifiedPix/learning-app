@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathe-Formelbuch</title>
+<style>
+:root {
+  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #F0F2F5;
+  --border: #E4E7EC; --border-strong: #D0D5DD;
+  --text: #1D2330; --text-2: #667085;
+  --primary: #2E3646; --on-primary: #FFFFFF;
+  --accent-soft: #EAF2EE; --on-accent-soft: #2F5446;
+  --tint: #7F74AA; --tint-soft: #EEEBF6;
+  --success: #3E8E66; --success-bg: rgba(62,142,102,.10);
+  --shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(16,24,40,.06);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --surface: #181B21; --surface-2: #20242B;
+    --border: #2A2F37; --border-strong: #3A404A;
+    --text: #ECEEF2; --text-2: #9AA1AD;
+    --primary: #A9CDBD; --on-primary: #12201A;
+    --accent-soft: #1C2A25; --on-accent-soft: #CFE5DA;
+    --tint: #ABA2D2; --tint-soft: #24212F;
+    --success: #6CC497; --success-bg: rgba(108,196,151,.14);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #181B21; --surface-2: #20242B;
+  --border: #2A2F37; --border-strong: #3A404A;
+  --text: #ECEEF2; --text-2: #9AA1AD;
+  --primary: #A9CDBD; --on-primary: #12201A;
+  --accent-soft: #1C2A25; --on-accent-soft: #CFE5DA;
+  --tint: #ABA2D2; --tint-soft: #24212F;
+  --success: #6CC497; --success-bg: rgba(108,196,151,.14);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 640px) { main { padding-left: 24px; padding-right: 24px; } }
+h1, h2, h3 { letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: 26px; line-height: 32px; }
+h2 { font-size: 21px; line-height: 28px; }
+h3 { font-size: 16px; line-height: 22px; font-weight: 650; }
+p { margin: 0; }
+.muted { color: var(--text-2); }
+.small { font-size: 15px; line-height: 22px; }
+.xs { font-size: 13px; line-height: 18px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.intro p { margin-top: 6px; }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+.search {
+  flex: 1 1 100%; min-height: 48px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.search:focus { outline: none; border-color: var(--primary); }
+.pill {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-size: 15px;
+  border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; gap: 8px;
+}
+.pill:hover { border-color: var(--border-strong); }
+.pill[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.progress { margin-left: auto; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+
+.nav {
+  position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: 16px -16px 0; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 640px) { .nav { margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; } }
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center;
+  font-size: 14px; color: var(--text); text-decoration: none; border: 1px solid var(--border); background: var(--surface);
+}
+.nav a:hover { border-color: var(--border-strong); }
+
+/* Sections */
+section { scroll-margin-top: 64px; }
+.sec-head { margin: 32px 0 12px; }
+.sec-head p { margin-top: 4px; }
+.cards { display: grid; gap: 10px; }
+.f {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 12px;
+}
+.f-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.f-top h3 { flex: 1 1 auto; min-width: 0; }
+.tag { flex: none; font-size: 12px; line-height: 18px; padding: 1px 8px; border-radius: 999px; font-weight: 600; }
+.tag.old { background: var(--surface-2); color: var(--text-2); }
+.tag.pg { background: var(--tint-soft); color: var(--tint); }
+.fx {
+  position: relative; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--tint-soft);
+  font-size: 18px; line-height: 32px; overflow-x: auto;
+}
+.fx .ln + .ln { margin-top: 2px; }
+.fx .w { font-size: 14px; color: var(--text-2); margin-left: 6px; }
+.note { margin-top: 8px; font-size: 15px; line-height: 23px; color: var(--text-2); }
+.ex { margin-top: 8px; font-size: 15px; line-height: 25px; }
+.ex b { font-weight: 600; color: var(--text-2); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin-right: 4px; }
+.f-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+.know {
+  min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-size: 14px;
+  border: 1px solid var(--border); background: none; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px;
+}
+.know svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.know[aria-pressed="true"] { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+.f.known { border-color: color-mix(in srgb, var(--success) 35%, var(--border)); }
+
+/* Cover (self-test) mode */
+.cover-hit { display: none; }
+body.cover .f:not(.open) .body { display: none; }
+body.cover .f:not(.open) .cover-hit {
+  display: flex; width: 100%; min-height: 56px; margin-top: 10px; align-items: center; justify-content: center;
+  border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--surface-2); color: var(--text-2);
+  cursor: pointer; font-size: 15px;
+}
+
+/* Math typesetting */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .9em; line-height: 1.25; }
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+.fr > span:last-child { padding: 1px 3px 0; }
+.rt { white-space: nowrap; }
+.rt .ri { font-size: .62em; margin-right: -3px; vertical-align: .9em; }
+.rad { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+sup, sub { line-height: 0; }
+.m { white-space: nowrap; }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.tbl td, .tbl th { padding: 5px 6px; text-align: left; vertical-align: top; border-top: 1px solid color-mix(in srgb, var(--tint) 20%, transparent); }
+.tbl tr:first-child td, .tbl tr:first-child th { border-top: 0; }
+.tbl th { font-weight: 600; }
+.types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+@media (min-width: 560px) { .types { grid-template-columns: repeat(4, 1fr); } }
+.type { border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: var(--bg); font-size: 13px; line-height: 18px; }
+.type strong { display: block; font-size: 14px; margin-bottom: 2px; }
+.type svg { display: block; width: 100%; height: auto; margin: 4px 0; }
+.pl-axis { stroke: var(--text-2); stroke-width: 1; }
+.pl-f { stroke: var(--tint); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pl-pt { fill: var(--tint); }
+
+.empty { margin-top: 24px; text-align: center; }
+.end { margin-top: 32px; }
+
+@media print {
+  .controls, .nav, .f-foot, .cover-hit { display: none !important; }
+  body.cover .f .body { display: block !important; }
+  body { background: #fff; color: #000; font-size: 12px; line-height: 18px; }
+  main { max-width: none; padding: 0; }
+  .f { break-inside: avoid; border-color: #ccc; padding: 8px 10px; }
+  .fx { background: #f3f2f8; font-size: 13px; line-height: 22px; }
+  .sec-head { break-after: avoid; margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function () {
+  "use strict";
+  function fr(a, b) { return '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>'; }
+  function rt(n, x) { return '<span class="rt">' + (n ? '<sup class="ri">' + n + '</sup>' : '') + '√<span class="rad">' + x + '</span></span>'; }
+  function w(t) { return '<span class="w">' + t + '</span>'; }
+  var LE = "≤", GE = "≥", LT = "&lt;", GT = "&gt;";
+
+  // Small graph of y = f(x) for the Potenzfunktionen overview.
+  function mini(f, neg) {
+    var W = 120, H = 90, sx = W / 4.4, sy = H / 5;
+    function X(x) { return (x + 2.2) * sx; }
+    function Y(y) { return H / 2 - y * sy; }
+    var parts = [], cur = [];
+    for (var i = 0; i <= 176; i++) {
+      var x = -2.2 + i * 0.025;
+      if (neg && Math.abs(x) < 0.3) { if (cur.length) { parts.push(cur); cur = []; } continue; }
+      var y = f(x);
+      if (Math.abs(y) > 2.6) { if (cur.length) { parts.push(cur); cur = []; } continue; }
+      cur.push(X(x).toFixed(1) + "," + Y(y).toFixed(1));
+    }
+    if (cur.length) parts.push(cur);
+    var pts = neg ? [[-1, f(-1)], [1, f(1)]] : [[-1, f(-1)], [0, 0], [1, f(1)]];
+    return '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' +
+      '<line class="pl-axis" x1="0" y1="' + H / 2 + '" x2="' + W + '" y2="' + H / 2 + '"/>' +
+      '<line class="pl-axis" x1="' + W / 2 + '" y1="0" x2="' + W / 2 + '" y2="' + H + '"/>' +
+      parts.map(function (p) { return '<polyline class="pl-f" points="' + p.join(" ") + '"/>'; }).join("") +
+      pts.map(function (p) { return '<circle class="pl-pt" cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="2.6"/>'; }).join("") + "</svg>";
+  }
+
+  // t = title, f = formula lines, n = note, x = example, alt = from earlier years, p = page in Lösungswege 6
+  var S = [
+    { id: "grund", name: "Grundlagen", sub: "Aus der Unterstufe und der 5. Klasse – brauchst du überall.", items: [
+      { t: "Zahlenmengen", alt: 1,
+        f: ["ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ"],
+        n: "ℕ = {0, 1, 2, …} natürliche Zahlen, ℤ ganze Zahlen, ℚ Bruchzahlen, ℝ reelle Zahlen. ℝ<sup>+</sup> = positive reelle Zahlen, ℝ<sub>0</sub><sup>+</sup> = mit 0, ℕ\\{0} = ohne 0." },
+      { t: "Intervalle", alt: 1, p: 35,
+        f: ["[a; b] = {x ∈ ℝ | a " + LE + " x " + LE + " b}" + w("geschlossen"),
+            "(a; b) = {x ∈ ℝ | a " + LT + " x " + LT + " b}" + w("offen"),
+            "[a; b) &nbsp; (a; b]" + w("halboffen"),
+            "(−∞; a] = {x ∈ ℝ | x " + LE + " a}"],
+        n: "Eckige Klammer: Randzahl gehört dazu (auf der Zahlengeraden ein Punkt ●). Runde Klammer: gehört nicht dazu (Ringerl ○). Bei ∞ immer runde Klammer." },
+      { t: "Bruchrechnen", alt: 1,
+        f: [fr("a", "b") + " + " + fr("c", "d") + " = " + fr("a·d + b·c", "b·d"),
+            fr("a", "b") + " · " + fr("c", "d") + " = " + fr("a·c", "b·d") + " &nbsp;&nbsp; " + fr("a", "b") + " : " + fr("c", "d") + " = " + fr("a", "b") + " · " + fr("d", "c")],
+        n: "Dividieren heißt mit dem Kehrwert multiplizieren. Kürzen darf man nur Faktoren, nie einzelne Summanden." },
+      { t: "Vorzeichen und Klammern", alt: 1,
+        f: ["(−) · (−) = + &nbsp;&nbsp; (−) · (+) = −", "−(a − b) = −a + b", "a · (b + c) = a·b + a·c"],
+        n: "Ein Minus vor der Klammer dreht alle Vorzeichen in der Klammer um." },
+      { t: "Herausheben", alt: 1,
+        f: ["a·b + a·c = a · (b + c)"],
+        x: "x<sup>3</sup> − 4x = x · (x<sup>2</sup> − 4) &nbsp;&nbsp; 5t<sup>2</sup> − 45t = 5t · (t − 9)" },
+      { t: "Binomische Formeln", alt: 1,
+        f: ["(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>", "(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>", "(a + b) · (a − b) = a<sup>2</sup> − b<sup>2</sup>"],
+        x: "(3x − 2)<sup>2</sup> = 9x<sup>2</sup> − 12x + 4" },
+      { t: "Höhere Potenzen von Binomen", p: 9,
+        f: ["(a + b)<sup>3</sup> = a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup>",
+            "(a − b)<sup>3</sup> = a<sup>3</sup> − 3a<sup>2</sup>b + 3ab<sup>2</sup> − b<sup>3</sup>",
+            "(a + b)<sup>4</sup> = a<sup>4</sup> + 4a<sup>3</sup>b + 6a<sup>2</sup>b<sup>2</sup> + 4ab<sup>3</sup> + b<sup>4</sup>"],
+        n: "Die Zahlen davor kommen aus dem Pascal’schen Dreieck: 1 2 1, 1 3 3 1, 1 4 6 4 1. Bei (a − b) wechseln die Vorzeichen +, −, +, − …" },
+      { t: "Prozentrechnung", alt: 1,
+        f: ["p % = " + fr("p", "100") + " &nbsp;&nbsp; Anteil = Grundwert · " + fr("p", "100"),
+            "um p % mehr: · (1 + " + fr("p", "100") + ") &nbsp;&nbsp; um p % weniger: · (1 − " + fr("p", "100") + ")"],
+        x: "20 % von 45 € = 45 · 0,2 = 9 € &nbsp;·&nbsp; 80 € um 15 % mehr = 80 · 1,15 = 92 €" },
+      { t: "Quadratische Gleichung: kleine Lösungsformel", alt: 1,
+        f: ["x<sup>2</sup> + p·x + q = 0", "x<sub>1,2</sub> = −" + fr("p", "2") + " ± " + rt("", "(" + fr("p", "2") + ")<sup>2</sup> − q")],
+        n: "Zuerst alles auf eine Seite bringen (= 0) und durch die Zahl vor x<sup>2</sup> dividieren.",
+        x: "x<sup>2</sup> − 6x − 16 = 0 → x = 3 ± " + rt("", "9 + 16") + " = 3 ± 5 → x<sub>1</sub> = 8, x<sub>2</sub> = −2" },
+      { t: "Quadratische Gleichung: große Lösungsformel", alt: 1,
+        f: ["a·x<sup>2</sup> + b·x + c = 0", "x<sub>1,2</sub> = " + fr("−b ± " + rt("", "b<sup>2</sup> − 4ac"), "2a")],
+        n: "Unter der Wurzel (Diskriminante): positiv → zwei Lösungen, 0 → eine Lösung, negativ → keine reelle Lösung.",
+        x: "5t<sup>2</sup> − 45t + 100 = 0 → t = " + fr("45 ± " + rt("", "2025 − 2000"), "10") + " = " + fr("45 ± 5", "10") + " → t = 5 oder t = 4" },
+      { t: "Ohne Lösungsformel: Wurzel ziehen und Herausheben", alt: 1,
+        f: ["x<sup>2</sup> = c → x = ±" + rt("", "c") + w("(c " + GE + " 0)"),
+            "a·x<sup>2</sup> + b·x = 0 → x · (a·x + b) = 0 → x = 0 oder x = −" + fr("b", "a")],
+        n: "Ein Produkt ist 0, wenn einer der Faktoren 0 ist.",
+        x: "2x<sup>2</sup> − 8x = 0 → 2x · (x − 4) = 0 → x = 0 oder x = 4" },
+      { t: "Linearfaktoren und Satz von Vieta", alt: 1, p: 79,
+        f: ["x<sup>2</sup> + p·x + q = (x − x<sub>1</sub>) · (x − x<sub>2</sub>)", "x<sub>1</sub> + x<sub>2</sub> = −p &nbsp;&nbsp; x<sub>1</sub> · x<sub>2</sub> = q"],
+        x: "x<sup>2</sup> + 12x + 27 hat die Nullstellen −3 und −9 → (x + 3) · (x + 9)" },
+      { t: "Einheiten umrechnen", alt: 1,
+        html: '<div class="fx"><table class="tbl">' +
+          "<tr><th>Länge</th><td>km ·1000 m ·10 dm ·10 cm ·10 mm</td></tr>" +
+          "<tr><th>Fläche</th><td>Faktor 100: 1 m<sup>2</sup> = 100 dm<sup>2</sup>, 1 ha = 10 000 m<sup>2</sup></td></tr>" +
+          "<tr><th>Volumen</th><td>Faktor 1000: 1 m<sup>3</sup> = 1000 dm<sup>3</sup> &nbsp; 1 dm<sup>3</sup> = 1 L &nbsp; 1 cm<sup>3</sup> = 1 mL</td></tr>" +
+          "<tr><th>Masse</th><td>1 t = 1000 kg &nbsp; 1 kg = 100 dag = 1000 g</td></tr>" +
+          "<tr><th>Zeit</th><td>1 h = 60 min = 3600 s</td></tr>" +
+          "<tr><th>Tempo</th><td>km/h : 3,6 = m/s &nbsp; m/s · 3,6 = km/h</td></tr></table></div>" }
+    ] },
+
+    { id: "pot", name: "Potenzen und Wurzeln", sub: "Kapitel 1", items: [
+      { t: "Was ist eine Potenz?", p: 7,
+        f: ["a<sup>n</sup> = a · a · … · a" + w("(n Faktoren)"), "a<sup>1</sup> = a"],
+        n: "a heißt Basis, n heißt Exponent (Hochzahl)." },
+      { t: "Minus und Potenz", p: 7,
+        f: ["(−3)<sup>4</sup> = 81 &nbsp;&nbsp; (−3)<sup>3</sup> = −27 &nbsp;&nbsp; −3<sup>4</sup> = −81",
+            "(−a)<sup>n</sup> = a<sup>n</sup>" + w("n gerade") + " &nbsp;&nbsp; (−a)<sup>n</sup> = −a<sup>n</sup>" + w("n ungerade")],
+        n: "Ohne Klammer wird das Minus nicht mitpotenziert: −3<sup>4</sup> = −(3·3·3·3)." },
+      { t: "Regeln (1) und (2): gleiche Basis", p: 8,
+        f: ["a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>", "a<sup>m</sup> : a<sup>n</sup> = " + fr("a<sup>m</sup>", "a<sup>n</sup>") + " = a<sup>m−n</sup>" + w("(a ≠ 0)")],
+        n: "Gleiche Basis: beim Multiplizieren die Exponenten addieren, beim Dividieren subtrahieren.",
+        x: "x<sup>3</sup> · x<sup>5</sup> = x<sup>8</sup> &nbsp;·&nbsp; z<sup>6</sup> : z<sup>4</sup> = z<sup>2</sup> &nbsp;·&nbsp; b<sup>2y</sup> · b<sup>y</sup> = b<sup>3y</sup>" },
+      { t: "Regel (3): Potenz einer Potenz", p: 8,
+        f: ["(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>"],
+        n: "Exponenten multiplizieren.",
+        x: "(c<sup>4</sup>)<sup>6</sup> = c<sup>24</sup> &nbsp;·&nbsp; ((y<sup>r</sup>)<sup>2</sup>)<sup>s</sup> = y<sup>2rs</sup>" },
+      { t: "Regeln (4) und (5): gleicher Exponent", p: 8,
+        f: ["(a · b)<sup>n</sup> = a<sup>n</sup> · b<sup>n</sup>", "(" + fr("a", "b") + ")<sup>n</sup> = " + fr("a<sup>n</sup>", "b<sup>n</sup>") + w("(b ≠ 0)")],
+        n: "Jeder Faktor in der Klammer bekommt den Exponenten – auch die Zahl und das Vorzeichen.",
+        x: "(−2ab<sup>3</sup>)<sup>5</sup> = −32a<sup>5</sup>b<sup>15</sup> &nbsp;·&nbsp; (−3a)<sup>4</sup> = 81a<sup>4</sup>" },
+      { t: "Typische Fehler bei Potenzen",
+        f: ["x<sup>4</sup> · x<sup>4</sup> = x<sup>8</sup>" + w("nicht x<sup>16</sup>"),
+            "z<sup>3</sup> + z<sup>3</sup> = 2z<sup>3</sup>" + w("nicht z<sup>6</sup>"),
+            "x<sup>2</sup> + x<sup>3</sup>" + w("kann man nicht zusammenfassen"),
+            "(a + b)<sup>2</sup> ≠ a<sup>2</sup> + b<sup>2</sup>"],
+        n: "Die Potenzregeln gelten nur für Produkte und Quotienten, nicht für Summen." },
+      { t: "Exponent 0 und negative Exponenten", p: 10,
+        f: ["a<sup>0</sup> = 1", "a<sup>−n</sup> = " + fr("1", "a<sup>n</sup>") + " &nbsp;&nbsp; " + fr("1", "a<sup>−n</sup>") + " = a<sup>n</sup>" + w("(a ≠ 0)")],
+        x: "(−3x<sup>2</sup>)<sup>−4</sup> = " + fr("1", "(−3x<sup>2</sup>)<sup>4</sup>") + " = " + fr("1", "81x<sup>8</sup>") + " &nbsp;·&nbsp; −(3x<sup>5</sup>)<sup>−2</sup> = −" + fr("1", "9x<sup>10</sup>") },
+      { t: "Negative Exponenten wegbringen", p: 12,
+        f: [fr("x<sup>−5</sup>", "y<sup>−4</sup>") + " = " + fr("y<sup>4</sup>", "x<sup>5</sup>"), "5 · a<sup>0</sup> · b<sup>−3</sup> · c<sup>−1</sup> · 3<sup>−2</sup> = " + fr("5", "9b<sup>3</sup>c")],
+        n: "Ein Faktor mit negativem Exponenten wandert vom Zähler in den Nenner (oder umgekehrt), dann wird der Exponent positiv. Das geht nur mit Faktoren, nicht mit Summanden." },
+      { t: "Bruch hoch negative Zahl", p: 13,
+        f: ["(" + fr("a", "b") + ")<sup>−n</sup> = (" + fr("b", "a") + ")<sup>n</sup>"],
+        n: "Kehrwert bilden, dann wird der Exponent positiv.",
+        x: "(" + fr("2", "x<sup>3</sup>y") + ")<sup>−4</sup> = (" + fr("x<sup>3</sup>y", "2") + ")<sup>4</sup> = " + fr("x<sup>12</sup>y<sup>4</sup>", "16") },
+      { t: "Zehnerpotenzen und Gleitkommadarstellung", p: 11,
+        f: ["m · 10<sup>n</sup>" + w("mit 1 " + LE + " m " + LT + " 10"),
+            "10<sup>3</sup> = 1000 &nbsp;&nbsp; 10<sup>0</sup> = 1 &nbsp;&nbsp; 10<sup>−3</sup> = 0,001",
+            "4 500 000 = 4,5 · 10<sup>6</sup> &nbsp;&nbsp; 0,000031 = 3,1 · 10<sup>−5</sup>"],
+        n: "Positiver Exponent: das Komma wandert so viele Stellen nach rechts. Negativer Exponent: nach links. Gleiche Zahl, andere Schreibweise: 401 · 10<sup>−7</sup> = 4,01 · 10<sup>−5</sup>." },
+      { t: "Rechnen mit Zehnerpotenzen", p: 14,
+        f: ["(a · 10<sup>m</sup>) · (b · 10<sup>n</sup>) = (a · b) · 10<sup>m+n</sup>", "(a · 10<sup>m</sup>) : (b · 10<sup>n</sup>) = (a : b) · 10<sup>m−n</sup>"],
+        x: "Licht von der Sonne: " + fr("1,5 · 10<sup>8</sup> km", "3 · 10<sup>5</sup> km/s") + " = 0,5 · 10<sup>3</sup> s = 500 s" },
+      { t: "Vorsilben (SI-Präfixe)", p: 21,
+        html: '<div class="fx"><table class="tbl">' +
+          "<tr><td>Tera T</td><td>10<sup>12</sup></td><td>Dezi d</td><td>10<sup>−1</sup></td></tr>" +
+          "<tr><td>Giga G</td><td>10<sup>9</sup></td><td>Zenti c</td><td>10<sup>−2</sup></td></tr>" +
+          "<tr><td>Mega M</td><td>10<sup>6</sup></td><td>Milli m</td><td>10<sup>−3</sup></td></tr>" +
+          "<tr><td>Kilo k</td><td>10<sup>3</sup></td><td>Mikro µ</td><td>10<sup>−6</sup></td></tr>" +
+          "<tr><td></td><td></td><td>Nano n</td><td>10<sup>−9</sup></td></tr>" +
+          "<tr><td></td><td></td><td>Piko p</td><td>10<sup>−12</sup></td></tr></table></div>",
+        x: "28 pm = 28 · 10<sup>−12</sup> m = 2,8 · 10<sup>−11</sup> m" },
+      { t: "Wurzeln als Potenzen", p: 15,
+        f: ["a<sup>1/n</sup> = " + rt("n", "a") + " &nbsp;&nbsp; a<sup>m/n</sup> = " + rt("n", "a<sup>m</sup>"), "a<sup>−m/n</sup> = " + fr("1", rt("n", "a<sup>m</sup>")) + w("(a " + GE + " 0)")],
+        n: "Der Nenner des Exponenten wird zum Wurzelexponenten, der Zähler bleibt Hochzahl.",
+        x: rt("3", "x<sup>2</sup>") + " = x<sup>2/3</sup> &nbsp;·&nbsp; x<sup>−3/5</sup> = " + fr("1", rt("5", "x<sup>3</sup>")) },
+      { t: "Rechenregeln für Wurzeln", p: 16,
+        f: [rt("n", "a") + " · " + rt("n", "b") + " = " + rt("n", "a · b") + " &nbsp;&nbsp; " + rt("n", "a") + " : " + rt("n", "b") + " = " + rt("n", fr("a", "b")),
+            "(" + rt("n", "a") + ")<sup>m</sup> = " + rt("n", "a<sup>m</sup>") + " &nbsp;&nbsp; " + rt("m", rt("n", "a")) + " = " + rt("m·n", "a")],
+        n: "Am einfachsten: Wurzel als Potenz schreiben, dann gelten die Potenzregeln. Achtung: " + rt("", "a + b") + " ≠ " + rt("", "a") + " + " + rt("", "b") + ".",
+        x: rt("4", "x<sup>3</sup>y") + " = x<sup>3/4</sup> · y<sup>1/4</sup>" },
+      { t: "Teilweise (partiell) Wurzel ziehen", p: 17,
+        f: [rt("4", "x<sup>11</sup>") + " = x<sup>11/4</sup> = x<sup>2 + 3/4</sup> = x<sup>2</sup> · " + rt("4", "x<sup>3</sup>")],
+        n: "Exponent durch den Wurzelexponenten dividieren: Das Ganze kommt vor die Wurzel, der Rest bleibt darunter.",
+        x: rt("3", "a<sup>5</sup>b<sup>6</sup>c") + " = a · b<sup>2</sup> · " + rt("3", "a<sup>2</sup>c") },
+      { t: "Unter die Wurzel bringen", p: 17,
+        f: ["a · " + rt("n", "b") + " = " + rt("n", "a<sup>n</sup> · b")],
+        x: "3a<sup>2</sup>b · " + rt("3", "c<sup>2</sup>") + " = " + rt("3", "27a<sup>6</sup>b<sup>3</sup>c<sup>2</sup>") + " &nbsp;·&nbsp; a<sup>2</sup> · " + rt("5", "a<sup>2</sup>") + " = " + rt("5", "a<sup>12</sup>") },
+      { t: "Wurzeln mit verschiedenen Wurzelexponenten", p: 17,
+        f: [rt("", "x") + " · " + rt("3", "x") + " = x<sup>1/2</sup> · x<sup>1/3</sup> = x<sup>5/6</sup> = " + rt("6", "x<sup>5</sup>")],
+        n: "Als Potenzen schreiben und die Brüche auf gleichen Nenner bringen. Falsch wäre " + rt("a", "x") + " · " + rt("b", "x") + " = " + rt("a·b", "x") + "." },
+      { t: "Reelle Exponenten", p: 18,
+        f: ["2<sup>1,7</sup> " + LT + " 2<sup>√3</sup> " + LT + " 2<sup>1,8</sup>"],
+        n: "Alle Regeln (1)–(5) gelten auch für reelle Exponenten (Basis positiv). Den Wert nähert man mit einer Intervallschachtelung an." },
+      { t: "Gut auswendig zu wissen", alt: 1,
+        f: ["2<sup>5</sup> = 32 &nbsp; 2<sup>10</sup> = 1024 &nbsp; 3<sup>4</sup> = 81 &nbsp; 5<sup>3</sup> = 125 &nbsp; 5<sup>4</sup> = 625",
+            rt("", "144") + " = 12 &nbsp; " + rt("", "625") + " = 25 &nbsp; " + rt("3", "8") + " = 2 &nbsp; " + rt("3", "125") + " = 5 &nbsp; " + rt("4", "81") + " = 3"] }
+    ] },
+
+    { id: "ungl", name: "Lineare Ungleichungen", sub: "Kapitel 3.1 (ohne Betragsungleichungen)", items: [
+      { t: "Ungleichungszeichen in Worten", p: 35,
+        f: [LT + " kleiner &nbsp; " + LE + " kleiner gleich &nbsp; " + GT + " größer &nbsp; " + GE + " größer gleich"],
+        n: "„mehr als“ → " + GT + " &nbsp; „mindestens“ → " + GE + " &nbsp; „höchstens“ → " + LE + " &nbsp; „weniger als“ → " + LT },
+      { t: "Ungleichungen umformen", p: 35,
+        f: ["Wie bei Gleichungen – aber:", "· oder : mit einer negativen Zahl dreht das Zeichen um!"],
+        x: "6x − 1 " + GT + " 9 + 8x → −2x " + GT + " 10 &nbsp;|:(−2) → x " + LT + " −5" },
+      { t: "Lösungsmenge angeben", p: 36,
+        f: ["G = ℝ: L = (−∞; −5)" + w("Intervall"), "G = ℤ: L = {…, −8, −7, −6}" + w("aufzählen")],
+        n: "Immer auf die Grundmenge G achten. Bei G = ℤ oder ℕ gibt es kein Intervall. Auf der Zahlengeraden: Punkt ● = gehört dazu, Ringerl ○ = gehört nicht dazu." },
+      { t: "Ungleichungssysteme", p: 37,
+        f: ["Ungleichung 1 ∧ Ungleichung 2", "L = L<sub>1</sub> ∩ L<sub>2</sub>"],
+        n: "∧ heißt „und“, ∩ heißt „Durchschnitt“: Die Lösung sind die Zahlen, die beide Ungleichungen erfüllen.",
+        x: "2x + 1 " + LT + " 5 ∧ x − 3 " + GE + " −7 → x " + LT + " 2 ∧ x " + GE + " −4 → L = [−4; 2)" },
+      { t: "Textungleichungen", p: 38,
+        f: ["Variable festlegen → Grundmenge → Ungleichung → lösen → Antwortsatz"],
+        x: "Tarif 1: 0,05x, Tarif 2: 9 + 0,015x. &nbsp;0,05x " + GT + " 9 + 0,015x → x " + GT + " 257,1. Ab 258 Minuten ist Tarif 1 teurer." },
+      { t: "Ungleichungen mit zwei Variablen", p: 39,
+        f: ["y " + LE + " k·x + d" + w("auf und unter der Geraden"), "y " + GT + " k·x + d" + w("über der Geraden, Gerade strichliert")],
+        n: "Zuerst nach y umformen. Bei " + LT + " oder " + GT + " gehört die Gerade nicht dazu (strichliert). Prüfen: einen Punkt einsetzen.",
+        x: "x + 2y " + GT + " −6 → y " + GT + " −0,5x − 3 &nbsp;·&nbsp; Ist (0|3) Lösung von y " + GT + " 4x − 3? 3 " + GT + " −3 ✓" }
+    ] },
+
+    { id: "funk", name: "Funktionen untersuchen", sub: "Kapitel 4 und Vorwissen", items: [
+      { t: "Funktion, Nullstelle, Funktionswert", alt: 1, p: 45,
+        f: ["f: D → ℝ, &nbsp;x ↦ f(x)", "Nullstelle: f(x) = 0 &nbsp;&nbsp; Schnitt mit der y-Achse: f(0)"],
+        n: "Jedem x aus der Definitionsmenge D wird genau ein Funktionswert f(x) zugeordnet. Punkt am Graphen: P(x | f(x))." },
+      { t: "Lineare Funktion", alt: 1,
+        f: ["f(x) = k·x + d", "k = " + fr("y<sub>2</sub> − y<sub>1</sub>", "x<sub>2</sub> − x<sub>1</sub>") + " &nbsp;&nbsp; d = f(0)"],
+        n: "k ist die Steigung (1 nach rechts, k nach oben): k " + GT + " 0 steigend, k " + LT + " 0 fallend, k = 0 konstant. d ist der Schnittpunkt mit der y-Achse.",
+        x: "P(1|2), Q(3|8): k = " + fr("8 − 2", "3 − 1") + " = 3, d = 2 − 3 · 1 = −1 → f(x) = 3x − 1" },
+      { t: "Quadratische Funktion", alt: 1, p: 49,
+        f: ["f(x) = a·x<sup>2</sup> + b·x + c" + w("Hauptform"), "f(x) = a·(x − m)<sup>2</sup> + n" + w("Scheitelform, S(m | n)"), "m = −" + fr("b", "2a") + " &nbsp;&nbsp; n = f(m)"],
+        n: "a " + GT + " 0: nach oben offen (Tiefpunkt). a " + LT + " 0: nach unten offen (Hochpunkt). c ist der Schnittpunkt mit der y-Achse.",
+        x: "f(x) = x<sup>2</sup> − 4x + 5: m = " + fr("4", "2") + " = 2, n = f(2) = 1 → S(2 | 1)" },
+      { t: "Monotonie", p: 46,
+        html: '<div class="fx"><table class="tbl">' +
+          "<tr><td>streng monoton steigend</td><td>x<sub>1</sub> " + LT + " x<sub>2</sub> ⇒ f(x<sub>1</sub>) " + LT + " f(x<sub>2</sub>)</td></tr>" +
+          "<tr><td>streng monoton fallend</td><td>x<sub>1</sub> " + LT + " x<sub>2</sub> ⇒ f(x<sub>1</sub>) " + GT + " f(x<sub>2</sub>)</td></tr>" +
+          "<tr><td>monoton steigend</td><td>x<sub>1</sub> " + LT + " x<sub>2</sub> ⇒ f(x<sub>1</sub>) " + LE + " f(x<sub>2</sub>)</td></tr>" +
+          "<tr><td>monoton fallend</td><td>x<sub>1</sub> " + LT + " x<sub>2</sub> ⇒ f(x<sub>1</sub>) " + GE + " f(x<sub>2</sub>)</td></tr>" +
+          "<tr><td>konstant</td><td>f(x<sub>1</sub>) = f(x<sub>2</sub>)</td></tr></table></div>",
+        n: "Das muss für alle x<sub>1</sub> " + LT + " x<sub>2</sub> im Intervall gelten. Zwei Punkte allein beweisen keine Monotonie. Weder steigend noch fallend: „nicht monoton“." },
+      { t: "Extremstellen", p: 48,
+        f: ["globale Maximumstelle p: f(p) " + GE + " f(x) für alle x ∈ D", "lokale Maximumstelle p: f(p) " + GE + " f(x) in einer Umgebung von p", "Minimumstellen genauso mit " + LE],
+        n: "Wo die Monotonie wechselt, liegt eine lokale Extremstelle. Randstellen sind keine lokalen Extremstellen, können aber global sein. Stelle = x-Wert, Punkt = (x | y)." },
+      { t: "Symmetrie: gerade und ungerade Funktionen", p: 51,
+        f: ["f(−x) = f(x)" + w("gerade: symmetrisch zur y-Achse"), "f(−x) = −f(x)" + w("ungerade: symmetrisch zum Ursprung")],
+        x: "f(x) = x<sup>3</sup> − 4x: f(−x) = −x<sup>3</sup> + 4x = −(x<sup>3</sup> − 4x) = −f(x) → ungerade" },
+      { t: "Periodische Funktion", p: 52,
+        f: ["f(x + p) = f(x)" + w("für alle x ∈ D, p " + GT + " 0")],
+        n: "p heißt Periode. Jedes Vielfache von p ist auch eine Periode; gefragt ist meist die kleinste." },
+      { t: "Bijektiv und Umkehrfunktion", p: 54,
+        f: ["1. y = f(x) nach x auflösen", "2. x und y tauschen → f<sup>−1</sup>(x)", "D von f<sup>−1</sup> = Wertemenge von f"],
+        n: "Bijektiv: Jeder Funktionswert kommt genau einmal vor (zum Beispiel, wenn f streng monoton ist). Der Graph von f<sup>−1</sup> ist der Graph von f gespiegelt an y = x (1. Mediane).",
+        x: "f(x) = 2x − 3 → f<sup>−1</sup>(x) = " + fr("x + 3", "2") + " &nbsp;·&nbsp; f(x) = x<sup>2</sup> + 3 (x " + GE + " 0) → f<sup>−1</sup>(x) = " + rt("", "x − 3") },
+      { t: "Verketten von Funktionen", p: 56,
+        f: ["(g ∘ f)(x) = g(f(x))" + w("„g nach f“")],
+        n: "Zuerst f rechnen, dann das Ergebnis in g einsetzen. Die Werte von f müssen in der Definitionsmenge von g liegen.",
+        x: "f(x) = 3x − 3, g(x) = " + rt("", "x") + " + 1 → g(f(x)) = " + rt("", "3x − 3") + " + 1, D = [1; ∞)" },
+      { t: "Funktionen mit mehreren Variablen", p: 58,
+        f: ["f(x, y) → Werte einsetzen", "D: Nenner ≠ 0, unter der Quadratwurzel " + GE + " 0"],
+        x: "f(x, y) = " + fr("2x − 4", "y") + ": f(−5, 6) = " + fr("−14", "6") + " = −" + fr("7", "3") + ", D = ℝ × ℝ\\{0}. &nbsp;T(a, b, c) = " + fr("a<sup>2</sup>b", "c") + ": a verdoppeln → (2a)<sup>2</sup> = 4a<sup>2</sup> → T wird vervierfacht." },
+      { t: "Änderungsmaße", p: 60,
+        html: '<div class="fx"><table class="tbl">' +
+          "<tr><td>absolute Änderung</td><td>f(b) − f(a)</td></tr>" +
+          "<tr><td>mittlere Änderungsrate (Differenzenquotient)</td><td>" + fr("f(b) − f(a)", "b − a") + "</td></tr>" +
+          "<tr><td>relative Änderung</td><td>" + fr("f(b) − f(a)", "f(a)") + " &nbsp;(· 100 → %)</td></tr>" +
+          "<tr><td>Änderungsfaktor</td><td>" + fr("f(b)", "f(a)") + "</td></tr></table></div>",
+        n: "Änderungsfaktor = 1 + relative Änderung (1,1 ↔ +10 %, 0,9 ↔ −10 %). Bei einer linearen Funktion ist die mittlere Änderungsrate immer k.",
+        x: "220 → 242 in 6 Jahren: +22 &nbsp;·&nbsp; " + fr("22", "6") + " ≈ 3,7 pro Jahr &nbsp;·&nbsp; " + fr("22", "220") + " = 10 % &nbsp;·&nbsp; " + fr("242", "220") + " = 1,1" }
+    ] },
+
+    { id: "polyn", name: "Potenz- und Polynomfunktionen", sub: "Kapitel 5", items: [
+      { t: "Potenzfunktion", p: 71,
+        f: ["f(x) = a · x<sup>r</sup>" + w("a ≠ 0"), "f(x) = a · x<sup>r</sup> + b"],
+        x: "3/x<sup>2</sup> = 3x<sup>−2</sup> ✓ &nbsp;·&nbsp; 7 · " + rt("3", "x<sup>5</sup>") + " = 7x<sup>5/3</sup> ✓ &nbsp;·&nbsp; x<sup>−2</sup> + 3x ✗ (Summe)" },
+      { t: "Die vier Typen von x<sup>r</sup>", p: 72,
+        html: '<div class="types">' +
+          '<div class="type"><strong>r gerade, positiv</strong>x<sup>2</sup>, x<sup>4</sup> …' + mini(function (x) { return x * x; }) + "D = ℝ, gerade (y-Achse), durch (−1|1), (0|0), (1|1)</div>" +
+          '<div class="type"><strong>r ungerade, positiv</strong>x<sup>3</sup>, x<sup>5</sup> …' + mini(function (x) { return x * x * x; }) + "D = ℝ, streng steigend, ungerade (Ursprung), durch (−1|−1), (0|0), (1|1)</div>" +
+          '<div class="type"><strong>r gerade, negativ</strong>x<sup>−2</sup>, x<sup>−4</sup> …' + mini(function (x) { return 1 / (x * x); }, 1) + "D = ℝ\\{0}, immer über der x-Achse, gerade, durch (−1|1), (1|1)</div>" +
+          '<div class="type"><strong>r ungerade, negativ</strong>x<sup>−1</sup>, x<sup>−3</sup> …' + mini(function (x) { return 1 / x; }, 1) + "D = ℝ\\{0}, fällt auf beiden Ästen, ungerade, durch (−1|−1), (1|1)</div>" +
+          "</div>",
+        n: "Je größer r (positiv), desto flacher zwischen −1 und 1 und desto steiler außerhalb." },
+      { t: "Wirkung der Parameter a und b", p: 74,
+        f: ["f(x) = a · x<sup>r</sup> + b", "|a| " + GT + " 1: gestreckt &nbsp;&nbsp; |a| " + LT + " 1: gestaucht", "a " + LT + " 0: an der x-Achse gespiegelt", "b " + GT + " 0: nach oben verschoben &nbsp;&nbsp; b " + LT + " 0: nach unten"] },
+      { t: "a und b aus Graph oder Punkten bestimmen", p: 74,
+        f: ["1. b ablesen (bei r " + GT + " 0 ist b = f(0))", "2. einen Punkt einsetzen, nach a lösen"],
+        x: "Parabel nach unten, Scheitel (0|3), Punkt (2|−5): r = 2, b = 3, 4a + 3 = −5 → a = −2 → f(x) = −2x<sup>2</sup> + 3" },
+      { t: "Wurzelfunktion", p: 77,
+        f: ["f(x) = " + rt("n", "x") + " = x<sup>1/n</sup>" + w("D = ℝ<sub>0</sub><sup>+</sup>")],
+        n: "Streng monoton steigend, alle gehen durch (0|0) und (1|1)." },
+      { t: "Polynomfunktion", p: 78,
+        f: ["f(x) = a<sub>n</sub>x<sup>n</sup> + a<sub>n−1</sub>x<sup>n−1</sup> + … + a<sub>1</sub>x + a<sub>0</sub>" + w("a<sub>n</sub> ≠ 0")],
+        n: "Der Grad ist die höchste Hochzahl. Grad 2: Parabel. Grad 3: meist S-Form. Grad 4: W- oder M-Form.",
+        x: "4x<sup>6</sup> − 3x<sup>5</sup> + 2x<sup>3</sup> − 7 hat Grad 6" },
+      { t: "Grad, Nullstellen und Extremstellen", p: 79,
+        f: ["Grad n: höchstens n Nullstellen", "Grad n: höchstens n − 1 Extremstellen"],
+        n: "Grad 2: genau 1 Extremstelle. Grad 3: mindestens 1 Nullstelle, entweder 0 oder 2 Extremstellen. Grad 4: mindestens 1 Extremstelle. Umgekehrt: 3 Extremstellen → mindestens Grad 4." },
+      { t: "Symmetrie bei Polynomen", p: 79,
+        f: ["nur gerade Hochzahlen (+ Zahl ohne x) → gerade", "nur ungerade Hochzahlen (keine Zahl ohne x) → ungerade", "gemischt → weder noch"],
+        x: "2x<sup>4</sup> − 3x<sup>2</sup> + 3 gerade &nbsp;·&nbsp; 2x<sup>3</sup> − 3x ungerade &nbsp;·&nbsp; 2x<sup>3</sup> − 1 weder noch" },
+      { t: "Funktionswert und Stelle berechnen", p: 79,
+        f: ["Funktionswert: x einsetzen → f(3)", "Stelle: f(x) = Zahl → Gleichung nach x lösen"],
+        x: "f(x) = x<sup>2</sup> − 6x + 8: f(3) = −1. f(x) = 24 → x<sup>2</sup> − 6x − 16 = 0 → x = 8 oder x = −2" }
+    ] },
+
+    { id: "folg", name: "Folgen", sub: "Kapitel 8", items: [
+      { t: "Schreibweisen einer Folge", p: 127,
+        f: ["⟨a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, …⟩" + w("n ∈ ℕ\\{0}"), "explizit: a<sub>n</sub> = Term mit n" + w("z. B. a<sub>n</sub> = n<sup>2</sup>"), "rekursiv: a<sub>n+1</sub> aus a<sub>n</sub> + Startwert a<sub>1</sub>"],
+        n: "Eine Folge ist eine Funktion mit D = ℕ\\{0}. Im Koordinatensystem nur die Punkte (n | a<sub>n</sub>) einzeichnen, nicht verbinden.",
+        x: "a<sub>n+1</sub> = a<sub>n</sub> − 2, a<sub>1</sub> = 3 → 3, 1, −1, −3 …" },
+      { t: "Arithmetische Folge", p: 136,
+        f: ["d = a<sub>n+1</sub> − a<sub>n</sub>" + w("immer gleich"), "rekursiv: a<sub>n+1</sub> = a<sub>n</sub> + d", "explizit: a<sub>n</sub> = a<sub>1</sub> + (n − 1) · d"],
+        n: "Die Punkte liegen auf einer Geraden (lineare Funktion). Jedes Glied ist der Mittelwert seiner Nachbarn: a<sub>n</sub> = " + fr("a<sub>n−1</sub> + a<sub>n+1</sub>", "2") + ".",
+        x: "a<sub>1</sub> = 6, d = −2: a<sub>n</sub> = 6 + (n − 1) · (−2) = 8 − 2n" },
+      { t: "Geometrische Folge", p: 139,
+        f: ["q = " + fr("b<sub>n+1</sub>", "b<sub>n</sub>") + w("immer gleich, q ≠ 0"), "rekursiv: b<sub>n+1</sub> = b<sub>n</sub> · q", "explizit: b<sub>n</sub> = b<sub>1</sub> · q<sup>n−1</sup>"],
+        n: "Für q " + GT + " 0 liegen die Punkte auf einer Exponentialkurve. Jedes Glied ist das geometrische Mittel seiner Nachbarn: b<sub>n</sub> = " + rt("", "b<sub>n−1</sub> · b<sub>n+1</sub>") + ". q " + LT + " 0: Vorzeichen wechselt (alternierend).",
+        x: "b<sub>1</sub> = 3, q = 2: b<sub>n</sub> = 3 · 2<sup>n−1</sup> → 3, 6, 12, 24, 48" },
+      { t: "Folgen, die bei 0 beginnen", p: 141,
+        f: ["a<sub>n</sub> = a<sub>0</sub> + n · d" + w("arithmetisch"), "b<sub>n</sub> = b<sub>0</sub> · q<sup>n</sup>" + w("geometrisch")],
+        n: "In Anwendungen (Jahre, Stunden) beginnt man oft mit n = 0 beim Startwert. Dann ist a<sub>3</sub> schon das 4. Glied." },
+      { t: "d oder q aus zwei Gliedern", p: 141,
+        f: ["a<sub>k</sub> = a<sub>m</sub> + (k − m) · d", "b<sub>k</sub> = b<sub>m</sub> · q<sup>k−m</sup>"],
+        x: "a<sub>1</sub> = 30, a<sub>9</sub> = 210 → 8d = 180 → d = 22,5 &nbsp;·&nbsp; b<sub>3</sub> = 20, b<sub>5</sub> = 80 → q<sup>2</sup> = 4 → q = ±2, b<sub>1</sub> = 20 : 4 = 5" },
+      { t: "Wachstum und Abnahme in Prozent", p: 141,
+        f: ["Zunahme um p %: q = 1 + " + fr("p", "100") + " &nbsp;&nbsp; Abnahme um p %: q = 1 − " + fr("p", "100"), "K<sub>n</sub> = K<sub>0</sub> · (1 + " + fr("p", "100") + ")<sup>n</sup>" + w("Zinseszins")],
+        x: "1200 € mit 1,2 % Zinsen: q = 1,012, nach 2 Jahren 1200 · 1,012<sup>2</sup> ≈ 1228,97 €" },
+      { t: "Monotonie von Folgen", p: 131,
+        f: ["a<sub>n</sub> " + LT + " a<sub>n+1</sub> für alle n → streng monoton steigend", "a<sub>n</sub> " + GT + " a<sub>n+1</sub> für alle n → streng monoton fallend"],
+        n: "Beweis: a<sub>n</sub> " + LT + " a<sub>n+1</sub> hinschreiben, mit den (positiven) Nennern multiplizieren und vereinfachen, bis eine wahre Aussage bleibt (z. B. −1 " + LT + " 0). Für „nicht monoton“ reicht ein Gegenbeispiel. Abwechselnd + und − heißt alternierend.",
+        x: fr("4n − 1", "n") + " " + LT + " " + fr("4n + 3", "n + 1") + " ⇔ (4n − 1)(n + 1) " + LT + " (4n + 3)n ⇔ −1 " + LT + " 0 ✓" },
+      { t: "Schranken", p: 132,
+        f: ["s " + LE + " a<sub>n</sub> für alle n → s ist untere Schranke", "a<sub>n</sub> " + LE + " S für alle n → S ist obere Schranke"],
+        n: "Beschränkt = nach unten und nach oben beschränkt. Bei einer steigenden Folge ist a<sub>1</sub> die größte untere Schranke, der Grenzwert oft die kleinste obere." },
+      { t: "Grenzwert (Definition)", p: 133,
+        f: ["lim<sub>n→∞</sub> a<sub>n</sub> = a", "|a<sub>n</sub> − a| " + LT + " ε für alle n " + GT + " n<sub>0</sub>"],
+        n: "Für jedes noch so kleine ε " + GT + " 0 liegen ab einem Index n<sub>0</sub> alle weiteren Glieder näher als ε beim Grenzwert. Konvergent = hat einen Grenzwert, divergent = hat keinen, Nullfolge = Grenzwert 0." },
+      { t: "n<sub>0</sub> berechnen", p: 134,
+        f: ["|a<sub>n</sub> − a| " + LT + " ε → gemeinsamer Nenner → Betrag weg → nach n lösen"],
+        x: "|" + fr("6n", "1 + 2n") + " − 3| = " + fr("3", "1 + 2n") + " " + LT + " 0,001 → n " + GT + " 1499,5 → ab n<sub>0</sub> = 1500" },
+      { t: "Grenzwert ausrechnen", p: 135,
+        f: ["Zähler und Nenner durch die höchste Potenz von n dividieren", fr("c", "n") + ", " + fr("c", "n<sup>2</sup>") + ", … → 0"],
+        n: "Kurz: Grad oben = Grad unten → Grenzwert = Zahl vor der höchsten Potenz oben : unten. Grad oben " + LT + " Grad unten → 0. Grad oben " + GT + " Grad unten → divergent.",
+        x: fr("−7n<sup>2</sup> + 2", "n<sup>2</sup> + 4n − 1") + " = " + fr("−7 + 2/n<sup>2</sup>", "1 + 4/n − 1/n<sup>2</sup>") + " → " + fr("−7", "1") + " = −7" },
+      { t: "Nullfolgen und q<sup>n</sup>", p: 134,
+        f: [fr("c", "n<sup>k</sup>") + " → 0 &nbsp;&nbsp; k · q<sup>n</sup> → 0, wenn −1 " + LT + " q " + LT + " 1"],
+        n: "q = 1: konstant. q " + GT + " 1 oder q " + LE + " −1: divergent." }
+    ] },
+
+    { id: "anw", name: "Anwendungen", sub: "Physik, Geometrie und Wirtschaft – kommt in Teil-2-Aufgaben vor.", items: [
+      { t: "Geschwindigkeit", alt: 1,
+        f: ["v = " + fr("s", "t") + " &nbsp;&nbsp; s = v · t &nbsp;&nbsp; t = " + fr("s", "v")] },
+      { t: "Dichte", alt: 1,
+        f: ["ρ = " + fr("m", "V") + " &nbsp;&nbsp; m = ρ · V"],
+        n: "Einheiten zusammenpassen lassen: g/cm<sup>3</sup> mit cm<sup>3</sup>, kg/m<sup>3</sup> mit m<sup>3</sup>." },
+      { t: "Leistung", alt: 1,
+        f: ["P = " + fr("E", "t") + w("Watt = Joule pro Sekunde")],
+        x: fr("1,5 · 10<sup>4</sup> J", "5 · 10<sup>−9</sup> s") + " = 3 · 10<sup>12</sup> W" },
+      { t: "Senkrechter Wurf nach oben", p: 50,
+        f: ["h(t) = h<sub>0</sub> + v<sub>0</sub> · t − " + fr("g", "2") + " · t<sup>2</sup>" + w("g ≈ 9,81 ≈ 10 m/s²")],
+        n: "h<sub>0</sub> Starthöhe, v<sub>0</sub> Startgeschwindigkeit. Höchster Punkt = Scheitel. Aufprall: h(t) = 0 lösen.",
+        x: "h(t) = 50 + 30t − 5t<sup>2</sup>: höchster Punkt bei t = 3 s, h(3) = 95 m" },
+      { t: "Freier Fall", p: 77,
+        f: ["s = " + fr("g", "2") + " · t<sup>2</sup> &nbsp;&nbsp; t = " + rt("", fr("2s", "g"))] },
+      { t: "Flächen", alt: 1,
+        html: '<div class="fx"><table class="tbl">' +
+          "<tr><th>Rechteck</th><td>u = 2 · (a + b) &nbsp; A = a · b</td></tr>" +
+          "<tr><th>Quadrat</th><td>u = 4a &nbsp; A = a<sup>2</sup></td></tr>" +
+          "<tr><th>Dreieck</th><td>A = " + fr("c · h<sub>c</sub>", "2") + "</td></tr>" +
+          "<tr><th>Parallelogramm</th><td>A = a · h<sub>a</sub></td></tr>" +
+          "<tr><th>Trapez</th><td>A = " + fr("(a + c) · h", "2") + "</td></tr>" +
+          "<tr><th>Raute</th><td>A = " + fr("e · f", "2") + "</td></tr>" +
+          "<tr><th>Kreis</th><td>u = 2 · r · π &nbsp; A = r<sup>2</sup> · π</td></tr></table></div>" },
+      { t: "Körper", alt: 1,
+        html: '<div class="fx"><table class="tbl">' +
+          "<tr><th>Würfel</th><td>V = a<sup>3</sup> &nbsp; O = 6a<sup>2</sup></td></tr>" +
+          "<tr><th>Quader</th><td>V = a · b · c &nbsp; O = 2 · (ab + ac + bc)</td></tr>" +
+          "<tr><th>Zylinder</th><td>V = r<sup>2</sup>π · h &nbsp; O = 2r<sup>2</sup>π + 2rπ · h</td></tr>" +
+          "<tr><th>Kegel</th><td>V = " + fr("r<sup>2</sup>π · h", "3") + "</td></tr>" +
+          "<tr><th>Kugel</th><td>V = " + fr("4r<sup>3</sup>π", "3") + " &nbsp; O = 4r<sup>2</sup>π</td></tr></table></div>" },
+      { t: "Pythagoras", alt: 1,
+        f: ["a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>"],
+        n: "Nur im rechtwinkeligen Dreieck. c ist die längste Seite (Hypotenuse), gegenüber vom rechten Winkel." },
+      { t: "Kosten, Erlös, Gewinn", p: 83,
+        f: ["G(x) = E(x) − K(x) &nbsp;&nbsp; E(x) = Preis · x", "K(0) = Fixkosten &nbsp;&nbsp; Stückkosten: " + fr("K(x)", "x")],
+        n: "Gewinn, wenn E(x) " + GT + " K(x).",
+        x: "K(x) = 0,75x + 30, E(x) = 1,5x: 1,5x " + GT + " 0,75x + 30 → x " + GT + " 40" }
+    ] }
+  ];
+
+  // ---------- State ----------
+  var KEY = "mathe-formelbuch-v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var st = load(); st.known = st.known || {};
+
+  function slug(s) { return s.replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-").replace(/^-|-$/g, ""); }
+  var ALL = [];
+  S.forEach(function (sec) { sec.items.forEach(function (it) { it.id = sec.id + "-" + slug(it.t); ALL.push(it); }); });
+
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  var BOX = '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
+
+  function card(it) {
+    var k = !!st.known[it.id];
+    var tags = (it.alt ? '<span class="tag old">Vorwissen</span>' : "") + (it.p ? '<span class="tag pg">LW6 S. ' + it.p + "</span>" : "");
+    var body = (it.html || '<div class="fx">' + it.f.map(function (l) { return '<div class="ln">' + l + "</div>"; }).join("") + "</div>") +
+      (it.n ? '<p class="note">' + it.n + "</p>" : "") +
+      (it.x ? '<p class="ex"><b>Beispiel</b>' + it.x + "</p>" : "");
+    return '<article class="f' + (k ? " known" : "") + '" data-id="' + it.id + '">' +
+      '<div class="f-top"><h3>' + it.t + "</h3>" + tags + "</div>" +
+      '<button type="button" class="cover-hit" data-open>Tippen zum Aufdecken</button>' +
+      '<div class="body">' + body + "</div>" +
+      '<div class="f-foot"><button type="button" class="know" data-know aria-pressed="' + k + '">' + (k ? CHECK : BOX) + "Kann ich</button></div></article>";
+  }
+
+  var app = document.getElementById("app");
+  app.innerHTML =
+    '<div class="intro"><h1>Formelbuch</h1>' +
+    '<p class="muted small">Alle Formeln und Regeln für die 1. Mathe-SA – auch die aus früheren Jahren, die du dafür brauchst. Bei der SA gibt es noch kein Formelheft, also gut einprägen. „Vorwissen“ heißt: kennst du schon aus der Unterstufe oder der 5. Klasse.</p></div>' +
+    '<div class="controls">' +
+      '<input class="search" type="search" placeholder="Formel suchen, z. B. Wurzel, Scheitel, Folge" aria-label="Formel suchen">' +
+      '<button type="button" class="pill" id="cover" aria-pressed="false">Abdecken und abfragen</button>' +
+      '<button type="button" class="pill" id="open" aria-pressed="false">Nur noch nicht gekonnte</button>' +
+      '<span class="progress" id="prog"></span>' +
+    "</div>" +
+    '<nav class="nav" aria-label="Kapitel">' + S.map(function (s) { return '<a href="#' + s.id + '">' + s.name + "</a>"; }).join("") + "</nav>" +
+    S.map(function (s) {
+      return '<section id="' + s.id + '"><div class="sec-head"><h2>' + s.name + '</h2><p class="muted small">' + s.sub + "</p></div>" +
+        '<div class="cards">' + s.items.map(card).join("") + "</div></section>";
+    }).join("") +
+    '<p class="empty muted" id="empty" hidden>Nichts gefunden.</p>' +
+    '<p class="end xs muted">Seitenzahlen beziehen sich auf das Schulbuch Lösungswege 6. Zum Ausdrucken: im Browser „Drucken“ wählen, dann sind alle Formeln aufgedeckt.</p>';
+
+  var coverBtn = document.getElementById("cover"), openBtn = document.getElementById("open"), search = app.querySelector(".search");
+  var cards = [].slice.call(app.querySelectorAll(".f"));
+  var text = {};
+  cards.forEach(function (c) { text[c.dataset.id] = norm(c.textContent); });
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+  function prog() {
+    var n = ALL.filter(function (it) { return st.known[it.id]; }).length;
+    document.getElementById("prog").textContent = n + " von " + ALL.length + " gekonnt";
+  }
+  function filter() {
+    var q = norm(search.value.trim()), onlyOpen = !!st.onlyOpen, any = false;
+    cards.forEach(function (c) {
+      var show = (!q || text[c.dataset.id].indexOf(q) >= 0) && !(onlyOpen && st.known[c.dataset.id]);
+      c.hidden = !show; if (show) any = true;
+    });
+    [].forEach.call(app.querySelectorAll("section"), function (s) { s.hidden = !s.querySelector(".f:not([hidden])"); });
+    document.getElementById("empty").hidden = any;
+  }
+  function setCover(on) {
+    st.cover = on; document.body.classList.toggle("cover", on); coverBtn.setAttribute("aria-pressed", on);
+    if (!on) cards.forEach(function (c) { c.classList.remove("open"); });
+  }
+
+  coverBtn.onclick = function () { setCover(!st.cover); save(); };
+  openBtn.onclick = function () { st.onlyOpen = !st.onlyOpen; openBtn.setAttribute("aria-pressed", st.onlyOpen); save(); filter(); };
+  search.oninput = filter;
+  app.addEventListener("click", function (e) {
+    var c = e.target.closest(".f"); if (!c) return;
+    if (e.target.closest("[data-open]")) { c.classList.add("open"); return; }
+    var b = e.target.closest("[data-know]"); if (!b) return;
+    var id = c.dataset.id, k = !st.known[id];
+    if (k) st.known[id] = 1; else delete st.known[id];
+    save(); prog();
+    b.setAttribute("aria-pressed", k); b.innerHTML = (k ? CHECK : BOX) + "Kann ich"; c.classList.toggle("known", k);
+    if (k && st.onlyOpen) setTimeout(filter, 350);
+  });
+  window.addEventListener("beforeprint", function () { cards.forEach(function (c) { c.hidden = false; }); });
+  window.addEventListener("afterprint", filter);
+
+  setCover(!!st.cover); openBtn.setAttribute("aria-pressed", !!st.onlyOpen); prog(); filter();
+})();
+</script>
+</body>
+</html>
