@@ -85,6 +85,20 @@ window.SUBJECTS = [
     ],
   },
   {
+    id: "mathe",
+    name: "Mathematik",
+    short: "Ma",
+    color: "#7F74AA",
+    blurb: "1. SA: Potenzen, Ungleichungen, Funktionen, Folgen",
+    links: [
+      { kind: "kurs", name: "Moodle-Kurs Mathematik 6A", sub: "eduvidual, SJ 26/27", url: "https://www.eduvidual.at/course/view.php?id=232677" },
+      { kind: "buch", name: "Lösungswege 6", sub: "Schulbuch auf digi4school", url: "https://digi4school.at/ebook/26s0d9wgmnak" },
+    ],
+    topics: [
+      { id: "sa-trainer", group: "Trainer", name: "Mathe-SA-Trainer", blurb: "Kann ich alles? Musterbeispiele und Probe-SA zu Kap. 1, 3, 4, 5, 8", page: "subjects/mathe/pages/sa-trainer.html" },
+    ],
+  },
+  {
     id: "latein",
     name: "Latein",
     short: "La",

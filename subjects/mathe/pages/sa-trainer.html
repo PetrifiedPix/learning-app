@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathe-SA-Trainer</title>
+<style>
+:root {
+  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #F0F2F5;
+  --border: #E4E7EC; --border-strong: #D0D5DD;
+  --text: #1D2330; --text-2: #667085;
+  --primary: #2E3646; --on-primary: #FFFFFF;
+  --accent: #7BA696; --accent-soft: #EAF2EE; --on-accent-soft: #2F5446;
+  --tint: #7F74AA; --tint-soft: #EEEBF6;
+  --success: #3E8E66; --error: #C8564B;
+  --success-bg: rgba(62,142,102,.10); --error-bg: rgba(200,86,75,.08);
+  --shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(16,24,40,.06);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --surface: #181B21; --surface-2: #20242B;
+    --border: #2A2F37; --border-strong: #3A404A;
+    --text: #ECEEF2; --text-2: #9AA1AD;
+    --primary: #A9CDBD; --on-primary: #12201A;
+    --accent: #8DB8A6; --accent-soft: #1C2A25; --on-accent-soft: #CFE5DA;
+    --tint: #ABA2D2; --tint-soft: #24212F;
+    --success: #6CC497; --error: #E8877D;
+    --success-bg: rgba(108,196,151,.14); --error-bg: rgba(232,135,125,.14);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #181B21; --surface-2: #20242B;
+  --border: #2A2F37; --border-strong: #3A404A;
+  --text: #ECEEF2; --text-2: #9AA1AD;
+  --primary: #A9CDBD; --on-primary: #12201A;
+  --accent: #8DB8A6; --accent-soft: #1C2A25; --on-accent-soft: #CFE5DA;
+  --tint: #ABA2D2; --tint-soft: #24212F;
+  --success: #6CC497; --error: #E8877D;
+  --success-bg: rgba(108,196,151,.14); --error-bg: rgba(232,135,125,.14);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+main {
+  max-width: 680px; margin: 0 auto;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 640px) { main { padding-left: 24px; padding-right: 24px; } }
+h1, h2 { letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: 26px; line-height: 32px; }
+h2 { font-size: 20px; line-height: 28px; }
+p { margin: 0; }
+.muted { color: var(--text-2); }
+.small { font-size: 15px; line-height: 22px; }
+.xs { font-size: 13px; line-height: 18px; }
+.label { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+button { font: inherit; color: inherit; }
+.stack > * + * { margin-top: 16px; }
+.rise { animation: rise 320ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 50% { transform: scale(1.03); } }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+/* Home */
+.intro { margin: 8px 0 24px; }
+.intro p { margin-top: 6px; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.row {
+  width: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), border-color 160ms;
+}
+.row:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-1px); }
+.row:active { transform: scale(.99); }
+.tile {
+  flex: none; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; background: var(--tint-soft); color: var(--tint);
+}
+.tile svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.row-text { flex: 1; min-width: 0; }
+.row-text strong { display: block; font-weight: 600; }
+.row-text span { display: block; color: var(--text-2); font-size: 15px; line-height: 22px; }
+.chip {
+  flex: none; font-size: 13px; line-height: 18px; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--on-accent-soft); font-weight: 600;
+}
+.chev { flex: none; width: 18px; height: 18px; color: var(--text-2); fill: none; stroke: currentColor; stroke-width: 1.75; }
+
+/* Session chrome */
+.top { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.back {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px 0 6px;
+  border: 0; background: none; color: var(--text-2); cursor: pointer; border-radius: 999px;
+}
+.back:hover { background: var(--surface-2); color: var(--text); }
+.back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.top .count { margin-left: auto; color: var(--text-2); font-size: 15px; }
+.bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
+.bar i { display: block; height: 100%; background: var(--tint); border-radius: 999px; transition: width 300ms var(--ease); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  padding: 24px 20px; box-shadow: var(--shadow);
+}
+.card h2 { margin-top: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 24px; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent; font-weight: 600;
+  transition: transform 120ms var(--ease), background 160ms, border-color 160ms;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-secondary { background: var(--surface); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--border-strong); }
+.btn:disabled { opacity: .45; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.actions .btn { flex: 1 1 160px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* Filter chips */
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 -16px 20px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); font-size: 15px;
+}
+.filter[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+/* Exam questions */
+textarea {
+  width: 100%; min-height: 120px; margin-top: 16px; padding: 12px 14px; resize: vertical;
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+textarea:focus { outline: none; border-color: var(--primary); }
+.points { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.point {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+  animation: rise 280ms var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms);
+}
+.point input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--success); }
+.point:has(input:checked) { border-color: var(--success); background: var(--success-bg); }
+.hint { margin-top: 12px; }
+
+/* Sorting */
+.item {
+  min-height: 140px; display: grid; place-items: center; text-align: center;
+  font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em;
+  animation: rise 300ms var(--ease) both;
+}
+.item.ok { border-color: var(--success); background: var(--success-bg); animation: pop 300ms var(--ease); }
+.item.bad { border-color: var(--error); background: var(--error-bg); animation: shake 320ms var(--ease); }
+.cats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.cat {
+  min-height: 64px; padding: 10px 12px; border-radius: 16px; cursor: pointer; font-weight: 600;
+  border: 1px solid var(--border-strong); background: var(--surface); line-height: 22px;
+  transition: transform 120ms var(--ease), border-color 160ms;
+}
+.cat:hover { border-color: var(--primary); }
+.cat:active { transform: scale(.98); }
+.cat.right { border-color: var(--success); background: var(--success-bg); }
+.cat.wrong { border-color: var(--error); background: var(--error-bg); }
+.feedback { margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 15px; line-height: 22px; animation: rise 240ms var(--ease) both; }
+.feedback.ok { background: var(--success-bg); color: var(--text); }
+.feedback.bad { background: var(--error-bg); color: var(--text); }
+.feedback strong { color: var(--success); }
+.feedback.bad strong { color: var(--error); }
+
+/* Timeline */
+.pool, .order { display: grid; gap: 8px; }
+.ev {
+  width: 100%; min-height: 56px; padding: 10px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  display: flex; gap: 12px; align-items: center; line-height: 22px;
+  animation: rise 260ms var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms);
+}
+.ev:hover { border-color: var(--border-strong); }
+.ev .n {
+  flex: none; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 700;
+}
+.order .ev .n { background: var(--tint-soft); color: var(--tint); }
+.ev .yr { margin-left: auto; font-weight: 700; color: var(--text-2); font-size: 15px; white-space: nowrap; }
+.ev.ok { border-color: var(--success); background: var(--success-bg); }
+.ev.bad { border-color: var(--error); background: var(--error-bg); }
+.empty { padding: 14px; border: 1px dashed var(--border-strong); border-radius: 12px; color: var(--text-2); font-size: 15px; text-align: center; }
+
+/* Gap text */
+.gaptext { font-size: 18px; line-height: 36px; }
+.gap {
+  display: inline-block; min-width: 92px; min-height: 32px; margin: 0 2px; padding: 0 10px;
+  border: 0; border-bottom: 2px solid var(--border-strong); border-radius: 6px 6px 0 0;
+  background: var(--surface-2); cursor: pointer; line-height: 32px; vertical-align: baseline;
+  font-weight: 600;
+}
+.gap.sel { border-bottom-color: var(--primary); background: var(--tint-soft); }
+.gap.ok { border-bottom-color: var(--success); background: var(--success-bg); }
+.gap.bad { border-bottom-color: var(--error); background: var(--error-bg); }
+.gap .fix { display: block; font-size: 13px; line-height: 16px; color: var(--success); font-weight: 600; padding-bottom: 2px; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.word {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface); font-size: 16px;
+  transition: opacity 160ms, transform 120ms var(--ease);
+}
+.word:active { transform: scale(.97); }
+.word.used { opacity: .3; pointer-events: none; }
+
+/* Results */
+.score { font-size: 44px; line-height: 48px; font-weight: 700; letter-spacing: -0.03em; }
+.review { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.review li { padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 15px; line-height: 22px; }
+.review li b { display: block; }
+
+
+/* Math typesetting */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.2; }
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+.fr > span:last-child { padding: 1px 3px 0; }
+.rt { white-space: nowrap; }
+.rt .ri { font-size: .62em; margin-right: -3px; vertical-align: .9em; }
+.rad { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+sup, sub { line-height: 0; }
+.m { white-space: nowrap; }
+.q { font-size: 18px; line-height: 30px; margin-top: 8px; }
+.q .fr { font-size: .9em; }
+
+/* Answer options */
+.opts { display: grid; gap: 8px; margin-top: 16px; }
+.opt {
+  width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  text-align: left; cursor: pointer; border: 1px solid var(--border); border-radius: 14px; background: var(--bg);
+  line-height: 26px; transition: border-color 160ms, background 160ms;
+}
+.opt:hover { border-color: var(--border-strong); }
+.opt .k {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; background: var(--surface-2); color: var(--text-2);
+}
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--tint-soft); }
+.opt[aria-pressed="true"] .k { background: var(--primary); color: var(--on-primary); }
+.opt.right { border-color: var(--success); background: var(--success-bg); }
+.opt.wrong { border-color: var(--error); background: var(--error-bg); }
+.opt:disabled { cursor: default; }
+.multi-hint { margin-top: 10px; }
+.numrow { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+.numin {
+  flex: 1; min-width: 0; min-height: 52px; padding: 0 14px; font: inherit; font-size: 18px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+}
+.numin:focus { outline: none; border-color: var(--primary); }
+.numin.ok { border-color: var(--success); background: var(--success-bg); }
+.numin.bad { border-color: var(--error); background: var(--error-bg); }
+.unit { color: var(--text-2); font-size: 15px; flex: none; }
+.sol { margin-top: 10px; font-size: 16px; line-height: 26px; }
+
+/* Plot */
+.plot { display: block; width: 100%; max-width: 420px; height: auto; margin: 16px auto 0; }
+.pl-grid { stroke: var(--border); stroke-width: 1; }
+.pl-axis { stroke: var(--text-2); stroke-width: 1.2; }
+.pl-f { stroke: var(--tint); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pl-pt { fill: var(--tint); }
+.pl-t { fill: var(--text-2); font-size: 10px; font-family: inherit; }
+
+/* Learn card */
+.merke { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--tint-soft); font-size: 16px; line-height: 27px; }
+.merke b.h { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--tint); margin-bottom: 4px; }
+.muster { margin-top: 12px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); font-size: 16px; line-height: 27px; }
+.muster b.h { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 4px; }
+.muster ol { margin: 6px 0 0; padding-left: 20px; }
+.muster li + li { margin-top: 4px; }
+.booklink { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--tint); font-weight: 600; text-decoration: none; font-size: 15px; }
+.booklink:hover { text-decoration: underline; }
+.toggle-learn { margin-top: 12px; }
+
+/* Goal list */
+.ch-head { margin: 28px 0 10px; }
+.ch-head:first-child { margin-top: 8px; }
+.goal {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); line-height: 22px; font-size: 15px;
+}
+.goal:hover { border-color: var(--border-strong); }
+.goal .st { flex: none; width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--surface-2); color: var(--text-2); }
+.goal .st.ok { background: var(--success-bg); color: var(--success); }
+.goal .st.weak { background: var(--error-bg); color: var(--error); }
+.goal .gt { flex: 1; min-width: 0; }
+.goals { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chip.warn { background: var(--error-bg); color: var(--error); }
+
+/* SA */
+.sa-bar {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; margin: 0 -16px 16px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.sa-bar .timer { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; }
+.sa-bar .timer.low { color: var(--error); }
+.part-head { margin: 28px 0 12px; }
+.task { margin-top: 14px; }
+.task .tn { display: flex; align-items: baseline; gap: 8px; }
+.task .pts { margin-left: auto; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.sub { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.sub:first-of-type { border-top: 0; padding-top: 0; }
+.selfcheck { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; font-size: 15px; }
+.selfcheck input { width: 20px; height: 20px; accent-color: var(--success); }
+.res { margin-top: 10px; font-weight: 700; font-size: 15px; }
+.res.ok { color: var(--success); }
+.res.bad { color: var(--error); }
+.grade { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.info-list { margin: 12px 0 0; padding-left: 20px; font-size: 16px; line-height: 26px; }
+.info-list li + li { margin-top: 4px; }
+.check-row { display: flex; gap: 10px; align-items: center; margin-top: 16px; font-size: 16px; cursor: pointer; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Content: Lösungswege 6, Kap. 1, 3.1, 4, 5, 8 (Stoff der 1. SA) ----------
+  // Page numbers are book pages; the e-book viewer page is book page + 2.
+  function fr(a, b) { return '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>'; }
+  function rt(n, x) { return '<span class="rt">' + (n ? '<sup class="ri">' + n + '</sup>' : '') + '√<span class="rad">' + x + '</span></span>'; }
+  var LT = "&lt;", GT = "&gt;";
+
+  var CH = { "1": "Potenzen", "3": "Lineare Ungleichungen", "4": "Reelle Funktionen untersuchen", "5": "Potenz- und Polynomfunktionen", "8": "Folgen" };
+
+  // Each goal: Lernziel from the book's Selbstkontrolle, a short rule box, the worked example (Muster) from the book, and test tasks.
+  // Task: t "mc" (a = index or [indices]), "num" (a = number or [numbers]), ex = short solution.
+  var GOALS = [
+    // ===== Kapitel 1 Potenzen =====
+    { id: "p-nat", ch: "1", name: "Potenzen mit natürlichen Exponenten berechnen (Vorzeichen!)", ref: "M2", page: 7,
+      merke: "a<sup>n</sup> = a · a · … · a (n Faktoren). Mit Klammer wird die negative Zahl potenziert: (−3)<sup>4</sup> = 81. Ohne Klammer nicht: −3<sup>4</sup> = −(3<sup>4</sup>) = −81. Gerader Exponent → Ergebnis positiv, ungerader → Vorzeichen bleibt.",
+      muster: ["(−3)<sup>4</sup> = (−3)·(−3)·(−3)·(−3) = 81", "(−3)<sup>3</sup> = −27", "−3<sup>4</sup> = (−1)·3<sup>4</sup> = −81, denn die −1 wird nicht potenziert."],
+      tasks: [
+        { t: "num", q: "Berechne (−2)<sup>4</sup>.", a: 16, ex: "(−2)·(−2)·(−2)·(−2) = 16" },
+        { t: "num", q: "Berechne −2<sup>4</sup>.", a: -16, ex: "Ohne Klammer: −(2<sup>4</sup>) = −16" },
+        { t: "num", q: "Berechne (−2)<sup>5</sup>.", a: -32, ex: "Ungerader Exponent: Vorzeichen bleibt, 2<sup>5</sup> = 32 → −32" },
+        { t: "mc", q: "Welche Aussage ist richtig?", o: ["(−a)<sup>n</sup> = a<sup>n</sup>, wenn n gerade ist", "(−a)<sup>n</sup> = a<sup>n</sup>, wenn n ungerade ist", "−a<sup>n</sup> = (−a)<sup>n</sup> gilt immer", "(−1)<sup>100</sup> = −1"], a: 0, ex: "Bei geradem n heben sich die Minus paarweise auf." }
+      ] },
+    { id: "p-regeln", ch: "1", name: "Rechenregeln für Potenzen anwenden", ref: "M14", page: 9,
+      merke: "(1) a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> &nbsp; (2) a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> &nbsp; (3) (a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup> &nbsp; (4) (a·b)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup> &nbsp; (5) (a : b)<sup>n</sup> = a<sup>n</sup> : b<sup>n</sup>. Zuerst Klammern auflösen, Vorzeichen beachten. Binom: (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>.",
+      muster: ["Vereinfache " + fr("(−2a³)² · b⁵", "6a⁴b³") + ".", "Klammer zuerst: (−2a³)² = 4a⁶ (gerader Exponent → positiv).", fr("4a⁶b⁵", "6a⁴b³") + " = " + fr("2", "3") + "a²b²  (kürzen, Exponenten subtrahieren)"],
+      tasks: [
+        { t: "mc", q: "x<sup>4</sup> · x<sup>4</sup> =", o: ["x<sup>8</sup>", "x<sup>16</sup>", "2x<sup>4</sup>", "x<sup>0</sup>"], a: 0, ex: "Gleiche Basis multiplizieren → Exponenten addieren: 4 + 4 = 8" },
+        { t: "mc", q: "Kreuze die <b>beiden</b> richtigen Gleichungen an.", o: ["y<sup>7</sup> : y<sup>6</sup> = y", "z<sup>3</sup> · z<sup>3</sup> = 2z<sup>3</sup>", "a<sup>4</sup> · a<sup>3</sup> = a<sup>2</sup> · a<sup>5</sup>", "(c<sup>4</sup>)<sup>3</sup> = c<sup>7</sup>", "a · a<sup>4</sup> : a<sup>3</sup> = a"], a: [0, 2], ex: "z³·z³ = z⁶; (c⁴)³ = c¹²; a·a⁴ : a³ = a²" },
+        { t: "mc", q: "(−2x<sup>3</sup>y)<sup>4</sup> =", o: ["16x<sup>12</sup>y<sup>4</sup>", "−16x<sup>12</sup>y<sup>4</sup>", "8x<sup>7</sup>y<sup>4</sup>", "16x<sup>7</sup>y<sup>4</sup>"], a: 0, ex: "(−2)⁴ = 16, (x³)⁴ = x¹², y⁴" },
+        { t: "mc", q: fr("(3a²)³ · b⁴", "9a⁵b") + " =", o: ["3ab<sup>3</sup>", "27ab<sup>3</sup>", "3a<sup>2</sup>b<sup>3</sup>", "3ab<sup>4</sup>"], a: 0, ex: "(3a²)³ = 27a⁶ → 27a⁶b⁴ / (9a⁵b) = 3ab³" },
+        { t: "mc", q: "(a − 3b)<sup>2</sup> =", o: ["a<sup>2</sup> − 6ab + 9b<sup>2</sup>", "a<sup>2</sup> − 9b<sup>2</sup>", "a<sup>2</sup> + 9b<sup>2</sup>", "a<sup>2</sup> − 3ab + 9b<sup>2</sup>"], a: 0, ex: "2. binomische Formel: a² − 2·a·3b + (3b)²" }
+      ] },
+    { id: "p-neg", ch: "1", name: "Negative Exponenten und a<sup>0</sup>", ref: "M22, M32, M42", page: 10,
+      merke: "a<sup>0</sup> = 1 und a<sup>−n</sup> = " + fr("1", "a<sup>n</sup>") + ". Eine Potenz mit negativem Exponenten wandert vom Zähler in den Nenner (oder umgekehrt), dann wird der Exponent positiv. Ist die Basis ein Bruch mit negativem Exponenten: Kehrwert nehmen, Exponent wird positiv. Alle Rechenregeln gelten weiter.",
+      muster: ["(−3x²)<sup>−4</sup> = " + fr("1", "(−3x²)⁴") + " = " + fr("1", "81x⁸") + " (das Minus wird mitpotenziert)", "−(3x⁵)<sup>−2</sup> = −" + fr("1", "(3x⁵)²") + " = −" + fr("1", "9x¹⁰") + " (das Minus vor der Klammer bleibt)", fr("x⁻⁵", "y⁻⁴") + " = " + fr("y⁴", "x⁵") + " (M32)", "(" + fr("2", "x³y") + ")<sup>−4</sup> = (" + fr("x³y", "2") + ")<sup>4</sup> = " + fr("x¹²y⁴", "16") + " (M42)"],
+      tasks: [
+        { t: "num", q: "Schreibe 2<sup>−3</sup> als Dezimalzahl.", a: 0.125, ex: "2⁻³ = 1/2³ = 1/8 = 0,125" },
+        { t: "mc", q: "(−2x<sup>3</sup>)<sup>−2</sup> =", o: [fr("1", "4x⁶"), "−" + fr("1", "4x⁶"), "4x<sup>6</sup>", "−4x<sup>−6</sup>"], a: 0, ex: "1/(−2x³)² = 1/(4x⁶)" },
+        { t: "mc", q: "Schreibe mit positiven Exponenten: " + fr("x⁻³ · a⁻¹", "y⁻² · b"), o: [fr("y²", "x³ab"), fr("x³a", "y²b"), fr("y²b", "x³a"), fr("1", "x³y²ab")], a: 0, ex: "x⁻³ und a⁻¹ wandern in den Nenner, y⁻² in den Zähler." },
+        { t: "mc", q: "(" + fr("x²yz³", "2") + ")<sup>−5</sup> =", o: [fr("32", "x¹⁰y⁵z¹⁵"), fr("x¹⁰y⁵z¹⁵", "32"), "−32x<sup>10</sup>y<sup>5</sup>z<sup>15</sup>", fr("1", "2x¹⁰y⁵z¹⁵")], a: 0, ex: "Kehrwert: (2/(x²yz³))⁵ = 32/(x¹⁰y⁵z¹⁵)" },
+        { t: "mc", q: "(t<sup>3</sup> : t<sup>−3</sup>) · t<sup>−7</sup> =", o: [fr("1", "t"), "t<sup>−13</sup>", "t", "t<sup>7</sup>"], a: 0, ex: "t³ : t⁻³ = t⁶, dann t⁶ · t⁻⁷ = t⁻¹ = 1/t" }
+      ] },
+    { id: "p-zehner", ch: "1", name: "Zehnerpotenzen und Gleitkommadarstellung", ref: "Merke S. 11, Aufg. 51–58", page: 11,
+      merke: "Normierte Gleitkommadarstellung: m · 10<sup>n</sup> mit 1 ≤ m " + LT + " 10. Beispiele: 7 000 000 = 7 · 10<sup>6</sup>, 0,0000006 = 6 · 10<sup>−7</sup>. Rechnen: (a · 10<sup>m</sup>) · (b · 10<sup>n</sup>) = a·b · 10<sup>m+n</sup>, beim Dividieren Exponenten subtrahieren.",
+      muster: ["Radius eines H-Atoms: 0,000000000025 m = 2,5 · 10<sup>−11</sup> m, Durchmesser 5 · 10<sup>−11</sup> m.", "Wie viele Atome passen nebeneinander auf 1 cm = 10<sup>−2</sup> m?", fr("10⁻²", "5 · 10⁻¹¹") + " = 0,2 · 10<sup>9</sup> = 2 · 10<sup>8</sup> Atome"],
+      tasks: [
+        { t: "mc", q: "Kreuze die <b>beiden</b> Darstellungen von 0,0000401 an.", o: ["4,01 · 10<sup>−5</sup>", "40,1 · 10<sup>−5</sup>", "4,01 · 10<sup>5</sup>", "401 · 10<sup>−7</sup>", "4,01 · 10<sup>−6</sup>"], a: [0, 3], ex: "Komma 5 Stellen nach rechts → 4,01·10⁻⁵; 401·10⁻⁷ ist dieselbe Zahl." },
+        { t: "num", q: "Ein Laserpuls gibt 1,5 · 10<sup>4</sup> J in 5 · 10<sup>−9</sup> s ab. Leistung = Energie : Zeit. Berechne die Leistung in Watt.", a: 3e12, unit: "W", ex: "1,5·10⁴ : (5·10⁻⁹) = 0,3·10¹³ = 3·10¹² W" },
+        { t: "num", q: "Licht legt 3 · 10<sup>5</sup> km pro Sekunde zurück. Wie viele Sekunden braucht es für 1,5 · 10<sup>8</sup> km (Sonne → Erde)?", a: 500, unit: "s", ex: "1,5·10⁸ : (3·10⁵) = 0,5·10³ = 500 s" },
+        { t: "mc", q: "Welcher Term ergibt 10<sup>−9</sup> (Vorsilbe Nano)?", o: [fr("(10⁻⁵)²", "10⁻¹"), fr("10⁻⁸ · 10⁵", "10⁷"), "(10<sup>−3</sup> · 10<sup>5</sup>)<sup>2</sup>", "10<sup>−3</sup> · 10<sup>−3</sup>"], a: 0, ex: "(10⁻⁵)² = 10⁻¹⁰, : 10⁻¹ → 10⁻⁹" }
+      ] },
+    { id: "p-wurzel", ch: "1", name: "Wurzeln als Potenzen schreiben", ref: "M61, M67", page: 16,
+      merke: "a<sup>m/n</sup> = " + rt("n", "a<sup>m</sup>") + " (a ≥ 0). Negativer Exponent: a<sup>−m/n</sup> = " + fr("1", rt("n", "a<sup>m</sup>")) + ". Wurzel eines Produkts oder Bruchs: jeden Faktor einzeln als Potenz schreiben.",
+      muster: [rt("3", "x²") + " = x<sup>2/3</sup>", "x<sup>−3/5</sup> = " + fr("1", "x<sup>3/5</sup>") + " = " + fr("1", rt("5", "x³")), rt("4", "x³y") + " = (x³y)<sup>1/4</sup> = x<sup>3/4</sup> · y<sup>1/4</sup> (M67)"],
+      tasks: [
+        { t: "mc", q: rt("7", "x⁴") + " =", o: ["x<sup>4/7</sup>", "x<sup>7/4</sup>", "x<sup>28</sup>", "x<sup>3</sup>"], a: 0, ex: "Hochzahl unter der Wurzel in den Zähler, Wurzelexponent in den Nenner." },
+        { t: "mc", q: "x<sup>−4/7</sup> =", o: [fr("1", rt("7", "x⁴")), "−" + rt("7", "x⁴"), rt("4", "x⁷"), fr("1", rt("4", "x⁷"))], a: 0, ex: "Negativer Exponent → Kehrwert; 4/7 → siebte Wurzel aus x⁴." },
+        { t: "num", q: "Berechne 8<sup>2/3</sup>.", a: 4, ex: "∛8 = 2, dann 2² = 4" },
+        { t: "mc", q: rt("5", fr("x²", "y")) + " =", o: [fr("x<sup>2/5</sup>", "y<sup>1/5</sup>"), fr("x<sup>5/2</sup>", "y⁵"), "x<sup>2/5</sup> · y<sup>1/5</sup>", fr("x<sup>2/5</sup>", "y")], a: 0, ex: "(x²/y)^(1/5) = x^(2/5) / y^(1/5)" }
+      ] },
+    { id: "p-partiell", ch: "1", name: "Partiell (teilweise) die Wurzel ziehen", ref: "M71, M74, M76", page: 17,
+      merke: "Exponent als gemischte Zahl schreiben: x<sup>11/4</sup> = x<sup>2 + 3/4</sup> = x² · " + rt("4", "x³") + ". Umgekehrt kommt ein Faktor unter die Wurzel, indem man ihn mit dem Wurzelexponenten potenziert.",
+      muster: [rt("3", "a⁵b⁶c") + " = " + rt("3", "a³ · a² · b³ · b³ · c") + " = a · b² · " + rt("3", "a²c") + " (M71)", "3a²b · " + rt("3", "c²") + " = " + rt("3", "3³ · (a²)³ · b³ · c²") + " = " + rt("3", "27a⁶b³c²") + " (M74)", rt("", "xy²") + " · " + rt("3", "4x²") + " = " + rt("6", "(xy²)³ · (4x²)²") + " = " + rt("6", "16x⁷y⁶") + " (M76, gemeinsamer Wurzelexponent 6)"],
+      tasks: [
+        { t: "mc", q: rt("3", "a⁶b⁸") + " =", o: ["a²b² · " + rt("3", "b²"), "a²b<sup>8</sup>", "a³b⁴", "a²b² · " + rt("3", "b")], a: 0, ex: "a⁶ → a², b⁸ = b⁶·b² → b²·∛b²" },
+        { t: "mc", q: rt("4", "x⁹") + " =", o: ["x² · " + rt("4", "x"), "x³ · " + rt("4", "x"), "x² · " + rt("", "x"), "x<sup>4/9</sup>"], a: 0, ex: "x^(9/4) = x^(2 + 1/4) = x²·⁴√x" },
+        { t: "mc", q: "Schreibe unter eine Wurzel: a² · " + rt("5", "a²"), o: [rt("5", "a¹²"), rt("5", "a⁴"), rt("5", "a⁷"), rt("10", "a⁴")], a: 0, ex: "a² = ⁵√a¹⁰, also ⁵√(a¹⁰·a²) = ⁵√a¹²" }
+      ] },
+
+    // ===== Kapitel 3 Lineare Ungleichungen =====
+    { id: "u-loesen", ch: "3", name: "Lineare Ungleichungen lösen", ref: "M166", page: 36,
+      merke: "Lösen wie eine Gleichung. <b>Aber:</b> Multipliziert oder dividiert man mit einer negativen Zahl, dreht sich das Zeichen um (" + LT + " wird zu " + GT + ", ≤ zu ≥).",
+      muster: ["6x − 1 " + GT + " 9 + 8x &nbsp; | +1", "6x " + GT + " 10 + 8x &nbsp; | −8x", "−2x " + GT + " 10 &nbsp; | : (−2) → Zeichen umdrehen!", "x " + LT + " −5"],
+      tasks: [
+        { t: "mc", q: "Löse in ℝ: 6x − 3 ≥ 7 + 4x", o: ["x ≥ 5", "x ≤ 5", "x ≥ 2", "x ≤ −5"], a: 0, ex: "2x ≥ 10 → x ≥ 5" },
+        { t: "mc", q: "Löse in ℝ: 3(2x − 4) ≤ 8 + 2x", o: ["x ≤ 5", "x ≥ 5", "x ≤ 1", "x ≥ −5"], a: 0, ex: "6x − 12 ≤ 8 + 2x → 4x ≤ 20 → x ≤ 5" },
+        { t: "mc", q: "Löse in ℝ: 7 − 4x " + GT + " 12", o: ["x " + LT + " −1,25", "x " + GT + " −1,25", "x " + LT + " 1,25", "x " + GT + " 1,25"], a: 0, ex: "−4x > 5 → : (−4), Zeichen umdrehen → x < −1,25" },
+        { t: "mc", q: "Löse in ℝ: (x − 1)(x + 4) " + LT + " x² + 1", o: ["x " + LT + " " + fr("5", "3"), "x " + GT + " " + fr("5", "3"), "x " + LT + " 1", "keine Lösung"], a: 0, ex: "x² + 3x − 4 < x² + 1 → 3x < 5 → x < 5/3" }
+      ] },
+    { id: "u-menge", ch: "3", name: "Lösungsmenge angeben (Grundmenge, Intervall, Zahlengerade)", ref: "M166", page: 36,
+      merke: "Die Grundmenge entscheidet: In ℤ oder ℕ zählt man einzelne Zahlen auf {…}. In ℝ schreibt man ein Intervall. Runde Klammer ( ) = Grenze gehört <b>nicht</b> dazu (leerer Kreis auf der Zahlengeraden), eckige [ ] = gehört dazu (voller Punkt). Bei ∞ immer runde Klammer.",
+      muster: ["Aus x " + LT + " −5 folgt:", "G = ℤ: L = {…, −8, −7, −6} (Intervall geht hier nicht!)", "G = ℝ: L = (−∞; −5), auf der Zahlengeraden mit offenem Ring bei −5"],
+      tasks: [
+        { t: "mc", q: "x " + LT + " −5 mit G = ℤ. L =", o: ["{…, −8, −7, −6}", "{…, −7, −6, −5}", "(−∞; −5)", "{−4, −3, −2, …}"], a: 0, ex: "−5 selbst gehört nicht dazu, und in ℤ gibt es nur ganze Zahlen." },
+        { t: "mc", q: "x ≥ 5 mit G = ℝ. L =", o: ["[5; ∞)", "(5; ∞)", "(−∞; 5]", "[5; ∞]"], a: 0, ex: "5 gehört dazu → eckige Klammer; bei ∞ immer rund." },
+        { t: "mc", q: "2x ≥ 16 mit G = ℕ. L =", o: ["{8, 9, 10, …}", "{9, 10, 11, …}", "[8; ∞)", "{0, 1, …, 8}"], a: 0, ex: "x ≥ 8, nur natürliche Zahlen" }
+      ] },
+    { id: "u-system", ch: "3", name: "Lineare Ungleichungssysteme (eine Variable)", ref: "M172", page: 37,
+      merke: "Jede Ungleichung einzeln lösen. Die Lösung des Systems ist der Durchschnitt (∩): nur Zahlen, die <b>beide</b> erfüllen. Auf der Zahlengeraden: wo sich beide Bereiche überlappen.",
+      muster: ["2x + 1 " + LT + " 5 ∧ x − 3 ≥ −7", "Erste: x " + LT + " 2. Zweite: x ≥ −4.", "L = {x ∈ ℝ | −4 ≤ x " + LT + " 2} = [−4; 2)"],
+      tasks: [
+        { t: "mc", q: "2x + 4 " + LT + " 10 ∧ x + 5 " + GT + " 4", o: ["(−1; 3)", "[−1; 3]", "(3; ∞)", "(−∞; −1)"], a: 0, ex: "x < 3 und x > −1" },
+        { t: "mc", q: "2x + 5 " + GT + " 7 ∧ 8 − 5x " + LT + " 8", o: ["(1; ∞)", "(0; 1)", "(0; ∞)", "{ } (leer)"], a: 0, ex: "x > 1 und x > 0 → beides gilt für x > 1" },
+        { t: "mc", q: "x − 1 " + LT + " 3 ∧ 2x + 4 ≥ −2", o: ["[−3; 4)", "(−3; 4]", "(−∞; 4)", "[−3; ∞)"], a: 0, ex: "x < 4 und x ≥ −3" }
+      ] },
+    { id: "u-text", ch: "3", name: "Textungleichungen lösen", ref: "M176", page: 38,
+      merke: "1) Variable festlegen (was ist x?) 2) Grundmenge überlegen 3) Ungleichung aufstellen 4) lösen 5) Antwortsatz schreiben.",
+      muster: ["Ein Rechteck soll einen Umfang über 24 cm haben, die längere Seite ist 2 cm länger als die kürzere.", "kürzere Seite x, längere x + 2, G = ℝ⁺", "u = 2·(x + 2 + x) = 4x + 4 " + GT + " 24 → 4x " + GT + " 20 → x " + GT + " 5", "Antwort: Die kürzere Seite muss länger als 5 cm sein."],
+      tasks: [
+        { t: "num", q: "Tarif 1: 5 ct pro Minute. Tarif 2: 1,5 ct pro Minute plus 9 € im Monat. Ab wie vielen (ganzen) Minuten ist Tarif 1 teurer?", a: 258, unit: "min", ex: "0,05x > 9 + 0,015x → 0,035x > 9 → x > 257,1 → ab 258 Minuten" },
+        { t: "num", q: "Biobauer: 2,80 € pro kg plus 6 € Fahrtkosten. Supermarkt: 1,20 € pro kg. Ab mehr als wie vielen kg ist der Biobauer um mehr als 20 € teurer?", a: 8.75, unit: "kg", ex: "2,8x + 6 − 1,2x > 20 → 1,6x > 14 → x > 8,75 kg" },
+        { t: "num", q: "Kosten K(x) = 0,75x + 30, Erlös E(x) = 1,5x. Ab mehr als wie vielen Stück macht man Gewinn?", a: 40, unit: "Stück", ex: "1,5x > 0,75x + 30 → 0,75x > 30 → x > 40" }
+      ] },
+    { id: "u-zwei", ch: "3", name: "Lineare Ungleichungen mit zwei Variablen", ref: "M184", page: 39,
+      merke: "Nach y umformen und die Gerade zeichnen. y ≤ … oder y " + LT + " …: Bereich unterhalb. y ≥ … oder y " + GT + " …: oberhalb. Bei " + LT + " und " + GT + " wird die Gerade strichliert (Punkte darauf gehören nicht dazu). Probe: einen Punkt einsetzen.",
+      muster: ["y + 3 ≤ x → y ≤ x − 3", "Gerade f(x) = x − 3 zeichnen, alle Punkte auf und unterhalb gehören zur Lösung.", "Probe mit (12|3): 3 + 3 ≤ 12 ✓"],
+      tasks: [
+        { t: "mc", q: "Welche <b>beiden</b> Punkte erfüllen y " + GT + " 4x − 3?", o: ["(1|1)", "(2|4)", "(0|3)", "(−1|−8)", "(0,5|1)"], a: [2, 4], ex: "Einsetzen: (0|3): 3 > −3 ✓; (0,5|1): 1 > −1 ✓; (1|1): 1 > 1 ✗" },
+        { t: "num", q: "2x − 4y ≤ −1. Für welche a ist (a|12) eine Lösung? Gib die Grenze an: a ≤ …", a: 23.5, ex: "2a − 48 ≤ −1 → 2a ≤ 47 → a ≤ 23,5" },
+        { t: "mc", q: "Wie stellt man x + 2y " + GT + " −6 graphisch dar?", o: ["Bereich oberhalb der strichlierten Geraden y = −0,5x − 3", "Bereich unterhalb der Geraden y = −0,5x − 3", "Bereich oberhalb der durchgezogenen Geraden y = −2x − 6", "nur die Gerade y = −0,5x − 3"], a: 0, ex: "2y > −x − 6 → y > −0,5x − 3; „>“ → strichliert, oberhalb" }
+      ] },
+
+    // ===== Kapitel 4 Reelle Funktionen =====
+    { id: "f-mono", ch: "4", name: "Monotonie erkennen und begründen", ref: "M208, M211", page: 46,
+      merke: "f ist in A <b>streng monoton steigend</b>, wenn für alle x₁ " + LT + " x₂ gilt: f(x₁) " + LT + " f(x₂). <b>Streng monoton fallend</b>: f(x₁) " + GT + " f(x₂). Mit ≤ bzw. ≥ heißt es nur „monoton“. Gleiche Werte: konstant. Weder noch: nicht monoton.",
+      muster: ["f(x) = " + fr("x⁴", "4") + " − 2x² + 1, Graph mit Technologie zeichnen.", "streng monoton fallend in (−∞; −2] und [0; 2]", "streng monoton steigend in [−2; 0] und [2; ∞)"],
+      tasks: [
+        { t: "mc", q: "Abgebildet ist f(x) = x³ − 3x. In welchem Intervall ist f streng monoton fallend?", plot: { x: [-2.5, 2.5], y: [-3, 3], fns: [{ f: function (x) { return x * x * x - 3 * x; } }] }, o: ["[−1; 1]", "[−2; 2]", "[0; 2]", "(−∞; −1]"], a: 0, ex: "Hochpunkt bei x = −1, Tiefpunkt bei x = 1; dazwischen fällt der Graph." },
+        { t: "mc", q: "f(x) = −4x + 7 ist streng monoton fallend, weil …", o: ["für alle a " + LT + " b gilt: f(a) " + GT + " f(b)", "f(0) = 7 positiv ist", "für alle a " + LT + " b gilt: f(a) " + LT + " f(b)", "die Steigung 7 ist"], a: 0, ex: "Die Steigung −4 ist negativ: größere x → kleinere Werte." },
+        { t: "mc", q: "f(x) = 2(x − 3)² − 4 ist …", o: ["streng monoton fallend in (−∞; 3] und steigend in [3; ∞)", "streng monoton steigend in (−∞; 3]", "überall streng monoton steigend", "streng monoton fallend in (−∞; −3]"], a: 0, ex: "Nach oben offene Parabel mit Scheitel (3|−4)" }
+      ] },
+    { id: "f-extrem", ch: "4", name: "Lokale und globale Extremstellen", ref: "M216", page: 48,
+      merke: "<b>Lokales</b> Maximum bei p: f(p) ≥ f(x) in einer Umgebung von p. <b>Globales</b> Maximum: f(p) ≥ f(x) für alle x der Definitionsmenge (Minimum analog). Wechselt die Monotonie bei p, ist p eine lokale Extremstelle. Im Buch gilt: Randstellen sind keine lokalen Extremstellen, können aber global sein.",
+      muster: ["Auf [−1; 4]: globales Maximum am Rand −1, globales und lokales Minimum bei 3.", "Auf ganz ℝ: kein globales Maximum (der Graph steigt immer weiter), globales Minimum bei 3, lokale Minima −5 und 3, lokales Maximum −2."],
+      tasks: [
+        { t: "mc", q: "f(x) = x³ − 3x auf [−1,5; 2,5]. Wo liegt die lokale Maximumstelle?", plot: { x: [-2, 3], y: [-3, 9], ystep: 2, fns: [{ f: function (x) { return x * x * x - 3 * x; }, d: [-1.5, 2.5], ends: true }] }, o: ["x = −1", "x = 1", "x = 2,5", "x = −1,5"], a: 0, ex: "Bei −1 wechselt f von steigend zu fallend." },
+        { t: "mc", q: "Gleiche Funktion auf [−1,5; 2,5]: Wo ist die globale Maximumstelle?", plot: { x: [-2, 3], y: [-3, 9], ystep: 2, fns: [{ f: function (x) { return x * x * x - 3 * x; }, d: [-1.5, 2.5], ends: true }] }, o: ["x = 2,5 (Randstelle)", "x = −1", "x = 1", "es gibt keine"], a: 0, ex: "f(2,5) ≈ 8,1 ist größer als f(−1) = 2." },
+        { t: "mc", q: "f(x) = a(x − 4)² + 7 mit a ≠ 0. Kreuze die <b>beiden</b> richtigen an.", o: ["An der Stelle 4 ändert sich das Monotonieverhalten.", "f hat an der Stelle 4 immer ein Minimum.", "Für a " + GT + " 0 hat f ein globales Maximum.", "f hat ein lokales Minimum an der Stelle 7.", "Für a " + LT + " 0 ist f in (−∞; 4] streng monoton steigend."], a: [0, 4], ex: "Scheitel (4|7); ob Max oder Min, hängt vom Vorzeichen von a ab." }
+      ] },
+    { id: "f-kontext", ch: "4", name: "Eigenschaften von Funktionen im Kontext deuten", ref: "Aufg. 224, 225", page: 50,
+      merke: "Höchster Punkt = Maximum, beim Wurf h(t) = h₀ + v₀t − 5t² am Scheitel t = " + fr("v₀", "10") + ". Steigend = der Körper steigt, fallend = er fällt. Die Definitionsmenge endet, wenn der Körper am Boden ist (h = 0).",
+      muster: ["Kugel vom Boden: h(t) = 45t − 5t²", "Scheitel: t = 45 : 10 = 4,5 s, h(4,5) = 101,25 m (lokales und globales Maximum)", "Boden: 45t − 5t² = 0 → t = 0 oder t = 9 → D = [0; 9]", "steigend in [0; 4,5], fallend in [4,5; 9]"],
+      tasks: [
+        { t: "num", q: "Ball vom Dach: h(t) = 50 + 30t − 5t². Nach wie vielen Sekunden ist er am höchsten?", a: 3, unit: "s", ex: "t = 30 : 10 = 3 s" },
+        { t: "num", q: "Wie hoch ist der Ball dann (h(t) = 50 + 30t − 5t²)?", a: 95, unit: "m", ex: "h(3) = 50 + 90 − 45 = 95 m" },
+        { t: "num", q: "h(t) = 45t − 5t². Nach wie vielen Sekunden ist die Kugel beim Hinaufsteigen auf 100 m?", a: 4, unit: "s", ex: "5t² − 45t + 100 = 0 → t² − 9t + 20 = 0 → t = 4 oder 5; beim Steigen 4 s" }
+      ] },
+    { id: "f-sym", ch: "4", name: "Symmetrie: gerade und ungerade Funktionen", ref: "M226", page: 51,
+      merke: "<b>Gerade</b>: f(−x) = f(x), Graph symmetrisch zur y-Achse. <b>Ungerade</b>: f(−x) = −f(x), symmetrisch zum Ursprung. Polynome: nur gerade Exponenten (auch eine Konstante) → gerade; nur ungerade Exponenten ohne Konstante → ungerade; gemischt → weder noch.",
+      muster: ["f(x) = x³ − 4x", "f(−x) = (−x)³ − 4·(−x) = −x³ + 4x = −(x³ − 4x) = −f(x)", "→ f ist ungerade"],
+      tasks: [
+        { t: "mc", q: "f(x) = x⁴ + 3x² − 5 ist …", keep: true, o: ["gerade", "ungerade", "weder gerade noch ungerade"], a: 0, ex: "Nur gerade Exponenten und eine Konstante." },
+        { t: "mc", q: "f(x) = x³ + 3x − 5 ist …", keep: true, o: ["gerade", "ungerade", "weder gerade noch ungerade"], a: 2, ex: "Die Konstante −5 stört die Ursprungssymmetrie." },
+        { t: "mc", q: "f(x) = −x⁵ − 3x³ ist …", keep: true, o: ["gerade", "ungerade", "weder gerade noch ungerade"], a: 1, ex: "Nur ungerade Exponenten, keine Konstante." }
+      ] },
+    { id: "f-period", ch: "4", name: "Periodizität", ref: "Merke S. 52", page: 52,
+      merke: "f heißt periodisch mit Periode p (p " + GT + " 0), wenn f(x + p) = f(x) für alle x gilt: Der Graph wiederholt sich nach p Einheiten. Jedes Vielfache von p ist wieder eine Periode, gefragt ist meist die kleinste.",
+      muster: ["Ein Graph hat bei x = −1,5; 0,5; 2,5; … jeweils denselben Wert und sieht dazwischen gleich aus → Periode 2."],
+      tasks: [
+        { t: "num", q: "Wie groß ist die kleinste Periode der abgebildeten Funktion?", plot: { x: [-3, 5], y: [-1, 2], fns: [{ f: function (x) { var p = ((x % 2) + 2) % 2; return 1 - Math.abs(p - 1); } }] }, a: 2, ex: "Die Zacken wiederholen sich alle 2 Einheiten." },
+        { t: "mc", q: "f ist periodisch mit Periode p, wenn …", o: ["f(x + p) = f(x) für alle x", "f(−x) = f(x)", "f(p) = 0", "f(x) = p"], a: 0, ex: "Definition, Merke S. 52" },
+        { t: "mc", q: "Welche lineare Funktion ist periodisch?", o: ["nur die konstante Funktion", "jede lineare Funktion", "f(x) = x", "keine einzige"], a: 0, ex: "f(x) = d hat jedes p als Periode; mit k ≠ 0 wiederholt sich nichts." }
+      ] },
+    { id: "f-umkehr", ch: "4", name: "Bijektive Funktionen und Umkehrfunktionen", ref: "M234", page: 54,
+      merke: "<b>Bijektiv</b>: Jeder Funktionswert gehört zu genau einem x (z.B. streng monotone Funktionen). Umkehrfunktion: y = f(x) nach x auflösen, dann x und y tauschen. Definitionsmenge von f⁻¹ = Wertemenge von f. Der Graph von f⁻¹ ist der an der 1. Mediane (y = x) gespiegelte Graph.",
+      muster: ["f: ℝ₀⁺ → ℝ, f(x) = " + fr("x²", "10") + " + 1 (nur x ≥ 0, daher bijektiv)", "y = " + fr("x²", "10") + " + 1 → x² = 10y − 10 → x = " + rt("", "10y − 10"), "Tauschen: f⁻¹(x) = " + rt("", "10x − 10") + ", D = [1; ∞)"],
+      tasks: [
+        { t: "mc", q: "Welche <b>beiden</b> Funktionen sind auf ℝ bijektiv?", o: ["a(x) = −3x + 2", "b(x) = x² − 2", "c(x) = " + fr("1", "x² + 1"), "d(x) = 7x − 9", "e(x) = −2"], a: [0, 3], ex: "Lineare Funktionen mit k ≠ 0 sind streng monoton → bijektiv." },
+        { t: "mc", q: "Umkehrfunktion von f(x) = 2x − 3:", o: ["f⁻¹(x) = " + fr("x + 3", "2"), "f⁻¹(x) = " + fr("x − 3", "2"), "f⁻¹(x) = 2x + 3", "f⁻¹(x) = " + fr("1", "2x − 3")], a: 0, ex: "y = 2x − 3 → x = (y + 3)/2, tauschen" },
+        { t: "mc", q: "Umkehrfunktion von f(x) = −2x³ + 1:", o: [rt("3", fr("1 − x", "2")), rt("3", fr("x − 1", "2")), "−" + rt("3", "2x") + " + 1", fr("1 − x", "2")], a: 0, ex: "y = −2x³ + 1 → x³ = (1 − y)/2 → x = ∛((1 − y)/2)" }
+      ] },
+    { id: "f-verkett", ch: "4", name: "Funktionen verketten", ref: "M239", page: 56,
+      merke: "(g∘f)(x) = g(f(x)), gelesen „g nach f“: zuerst f, dann g. f(x) wird überall dort eingesetzt, wo in g ein x steht. Auf die Definitionsmenge achten (z.B. unter der Wurzel ≥ 0).",
+      muster: ["f(x) = 3x − 3, g(x) = " + rt("", "x") + " + 1", "(g∘f)(x) = g(3x − 3) = " + rt("", "3x − 3") + " + 1", "3x − 3 ≥ 0 → x ≥ 1 → D = [1; ∞)"],
+      tasks: [
+        { t: "num", q: "f(x) = 2x − 4, g(x) = 3x + 1. Berechne (g∘f)(5).", a: 19, ex: "f(5) = 6, g(6) = 19" },
+        { t: "mc", q: "f(x) = x − 2, g(x) = x². (g∘f)(x) =", o: ["(x − 2)²", "x² − 2", "x² − 2x", "(x² − 2)²"], a: 0, ex: "g(f(x)) = (x − 2)²" },
+        { t: "mc", q: "Größte Definitionsmenge von (g∘f)(x) = " + rt("", "3x − 3") + " + 1:", o: ["[1; ∞)", "(1; ∞)", "ℝ", "[0; ∞)"], a: 0, ex: "3x − 3 ≥ 0 → x ≥ 1" }
+      ] },
+    { id: "f-mehr", ch: "4", name: "Funktionen mit mehreren Variablen und Parametern", ref: "M244, M247", page: 58,
+      merke: "Funktionswerte durch Einsetzen berechnen, auf die Definitionsmenge achten (nicht durch 0 teilen). „Was passiert, wenn …“: neue Werte einsetzen und mit dem Original vergleichen. Hält man alle Variablen bis auf eine fest, sieht man den Funktionstyp: V(r) = r²πh ist quadratisch, V(h) linear, T(c) = " + fr("a²b", "c") + " gebrochen rational.",
+      muster: ["f(x, y) = " + fr("2x − 4", "y") + ": f(2, −4) = 0; f(−5, 6) = " + fr("−14", "6") + " = −" + fr("7", "3") + "; D = ℝ × ℝ\\{0}", "T(a, b, c) = " + fr("a²·b", "c") + ": a verdoppelt → T(2a, b, c) = " + fr("4a²b", "c") + " → vervierfacht", "b verdoppelt und c halbiert → " + fr("a²·2b", "0,5c") + " = 4·T → vervierfacht"],
+      tasks: [
+        { t: "num", q: "f(x, y) = " + fr("2x − 4", "y") + ". Berechne f(−5, 6) (auf 2 Dezimalen).", a: -2.333, tol: 0.01, ex: "(−10 − 4)/6 = −14/6 ≈ −2,33" },
+        { t: "mc", q: "T(a, b, c) = " + fr("a²·b", "c") + ". a wird verdoppelt, b und c bleiben. T wird …", o: ["vervierfacht", "verdoppelt", "halbiert", "nicht verändert"], a: 0, ex: "(2a)² = 4a²" },
+        { t: "mc", q: "f(a, b, c) = " + fr("a²·b", "c") + ". a wird verdoppelt und c verdoppelt. f wird …", o: ["verdoppelt", "vervierfacht", "nicht verändert", "halbiert"], a: 0, ex: "4 : 2 = 2" },
+        { t: "mc", q: "Kegel V(r, h) = " + fr("r²πh", "3") + ". Hält man r fest, ist V(h) …", o: ["eine lineare Funktion", "eine quadratische Funktion", "eine gebrochen rationale Funktion", "konstant"], a: 0, ex: "V(h) = (r²π/3)·h, also k·h" }
+      ] },
+    { id: "f-aend", ch: "4", name: "Änderungsmaße berechnen und deuten", ref: "M262", page: 60,
+      merke: "Auf [a; b]: absolute Änderung f(b) − f(a); mittlere Änderungsrate " + fr("f(b) − f(a)", "b − a") + " (Differenzenquotient); relative Änderung " + fr("f(b) − f(a)", "f(a)") + "; Änderungsfaktor " + fr("f(b)", "f(a)") + ". Relative Änderung = Faktor − 1.",
+      muster: ["f(x) = 3x² − 4 auf [−2; 4]: f(4) = 44, f(−2) = 8", "absolute Änderung 44 − 8 = 36", "mittlere Änderungsrate 36 : 6 = 6 (pro Einheit im Mittel +6)", "relative Änderung 36 : 8 = 4,5 = 450 %"],
+      tasks: [
+        { t: "num", q: "f(x) = 2x² + 1 auf [1; 3]. Berechne die mittlere Änderungsrate.", a: 8, ex: "f(3) = 19, f(1) = 3 → 16 : 2 = 8" },
+        { t: "num", q: "Ein Fernseher kostet statt 790 € nur noch 540 €. Relative Änderung in % (1 Dezimale)?", a: -31.6, tol: 0.1, unit: "%", ex: "−250 : 790 ≈ −0,316 = −31,6 %" },
+        { t: "mc", q: fr("H(2022) − H(2019)", "3") + " = 47 bedeutet …", o: ["H ist von 2019 bis 2022 im Mittel um 47 pro Jahr gestiegen.", "2022 gab es um 47 mehr als 2019.", "H ist um 47 % gestiegen.", "H hat sich verdreifacht."], a: 0, ex: "Das ist die mittlere Änderungsrate pro Jahr." },
+        { t: "num", q: fr("H(2021) − H(2017)", "H(2017)") + " = 0,2 und H(2017) = 200. Berechne H(2021).", a: 240, ex: "Um 20 % mehr: 200 · 1,2 = 240" }
+      ] },
+
+    // ===== Kapitel 5 Potenz- und Polynomfunktionen =====
+    { id: "pf-eigen", ch: "5", name: "Potenzfunktionen erkennen und ihre Eigenschaften", ref: "Übersicht S. 72", page: 72,
+      merke: "f(x) = a · x<sup>r</sup>. Für f(x) = x<sup>r</sup> gilt: r gerade positiv → Parabel-Form, symmetrisch zur y-Achse, durch (−1|1), (0|0), (1|1). r ungerade positiv → streng monoton steigend, symmetrisch zum Ursprung. r negativ → D = ℝ\\{0}, Hyperbeläste (gerade r: beide Äste oberhalb der x-Achse; ungerade r: punktsymmetrisch, auf beiden Ästen fallend).",
+      muster: ["x², x⁴: fallend für x ≤ 0, steigend für x ≥ 0, gerade", "x³, x⁵: überall streng monoton steigend, ungerade", "x⁻²: steigend für x " + LT + " 0, fallend für x " + GT + " 0, gerade", "x⁻¹, x⁻³: fallend für x " + LT + " 0 und für x " + GT + " 0, ungerade"],
+      tasks: [
+        { t: "mc", q: "Welche <b>beiden</b> sind Potenzfunktionen?", o: ["f(x) = " + fr("3", "x²"), "g(x) = x⁻² + 3x − 5", "h(x) = 2<sup>x</sup>", "k(x) = −5x²"], a: [0, 3], ex: "3/x² = 3x⁻²; Summen und 2ˣ sind keine Potenzfunktionen." },
+        { t: "mc", q: "f(x) = x<sup>r</sup> mit r ∈ ℤ\\{0}. Kreuze die <b>beiden</b> richtigen an.", o: ["Jede solche Funktion ist auf ganz ℝ definiert.", "Ist r positiv und ungerade, ist f streng monoton steigend.", "Ist r gerade, ist der Graph symmetrisch zur x-Achse.", "Für r = 1 ist der Graph eine Gerade.", "Ist r positiv und gerade, hat f ein globales Maximum."], a: [1, 3], ex: "Gerade r → symmetrisch zur y-Achse und globales Minimum." },
+        { t: "mc", q: "f(x) = x⁻². Für x " + GT + " 0 ist f …", o: ["streng monoton fallend", "streng monoton steigend", "konstant", "nicht definiert"], a: 0, ex: "1/x² wird kleiner, je größer x ist." }
+      ] },
+    { id: "pf-param", ch: "5", name: "Parameter a und b von f(x) = a · x<sup>r</sup> + b", ref: "M299", page: 74,
+      merke: "|a| " + GT + " 1: Graph entlang der y-Achse gestreckt, |a| " + LT + " 1: gestaucht, a " + LT + " 0: an der x-Achse gespiegelt. b verschiebt den Graphen entlang der y-Achse. Vorgehen: Form → r, Verschiebung → b, einen Punkt einsetzen → a.",
+      muster: ["Graph: Parabel nach unten, Scheitel (0|3) → r = 2, b = 3", "Punkt (2|−5) einsetzen: a · 4 + 3 = −5 → a = −2", "f(x) = −2x² + 3"],
+      tasks: [
+        { t: "num", q: "Der Graph gehört zu f(x) = a · x² + b. Bestimme b.", plot: { x: [-3, 3], y: [-6, 4], ystep: 2, fns: [{ f: function (x) { return 3 - 2 * x * x; } }] }, a: 3, ex: "Scheitel bei (0|3)" },
+        { t: "num", q: "Gleicher Graph, f(x) = a · x² + b. Bestimme a.", plot: { x: [-3, 3], y: [-6, 4], ystep: 2, fns: [{ f: function (x) { return 3 - 2 * x * x; } }] }, a: -2, ex: "Durch (1|1): a + 3 = 1 → a = −2" },
+        { t: "num", q: "f(x) = a · x³ + b geht durch A(0|−3) und B(2|3). Bestimme a.", a: 0.75, ex: "b = −3; 8a − 3 = 3 → a = 0,75" },
+        { t: "mc", q: "Wertetabelle: x = −2, −1, 0, 2 und f(x) = 11, 5, 3, 11. Welche Funktion passt?", o: ["f(x) = 2x² + 3", "f(x) = 3x² + 2", "f(x) = 2x³ + 3", "f(x) = x⁴ − 5"], a: 0, ex: "f(0) = 3 → b = 3; f(−1) = 5 → a = 2; f(2) = 8 + 3 = 11 ✓" }
+      ] },
+    { id: "pf-wurzel", ch: "5", name: "Wurzelfunktionen", ref: "Merke S. 77", page: 77,
+      merke: "f(x) = " + rt("n", "x") + " mit D = ℝ₀⁺ (keine Wurzeln aus negativen Zahlen). Alle sind streng monoton steigend und gehen durch (0|0) und (1|1). Es ist der Spezialfall x<sup>1/n</sup> der Potenzfunktionen.",
+      muster: ["Freier Fall s(t) = " + fr("g", "2") + "t² → nach t umformen: t(s) = " + rt("", fr("2s", "g")), "Das ist eine Funktion der Form a · s<sup>1/2</sup> + b mit a = " + rt("", fr("2", "g")) + ", b = 0"],
+      tasks: [
+        { t: "num", q: "t(s) = " + rt("", fr("2s", "9,81")) + ". Berechne die Fallzeit für s = 11,4 m (2 Dezimalen).", a: 1.52, tol: 0.01, unit: "s", ex: "√(22,8 / 9,81) ≈ √2,324 ≈ 1,52 s" },
+        { t: "mc", q: "h(x) = " + rt("", "x") + " + 3 entsteht aus " + rt("", "x") + " durch …", o: ["Verschiebung um 3 nach oben", "Verschiebung um 3 nach rechts", "Streckung mit dem Faktor 3", "Spiegelung an der x-Achse"], a: 0, ex: "+3 außen → entlang der y-Achse" },
+        { t: "mc", q: "Definitionsmenge von f(x) = " + rt("4", "x") + ":", o: ["ℝ₀⁺", "ℝ", "ℝ\\{0}", "ℕ"], a: 0, ex: "Gerade Wurzel nur aus x ≥ 0" }
+      ] },
+    { id: "pf-grad", ch: "5", name: "Polynomfunktionen: Grad, Null- und Extremstellen", ref: "Merke S. 78–79", page: 79,
+      merke: "f(x) = aₙxⁿ + … + a₁x + a₀ mit aₙ ≠ 0 hat den Grad n. Sie hat <b>höchstens n Nullstellen</b> und <b>höchstens n − 1 Extremstellen</b>. Grad 3: meist S-Form, Grad 4: W- oder M-Form. Aus einem Graphen: Anzahl der Extremstellen + 1 = kleinstmöglicher Grad (oder Anzahl der Nullstellen, wenn das mehr ist).",
+      muster: ["f(x) = x³ − 3x² + 2x: Grad 3, Nullstellen 0, 1, 2 (drei), zwei Extremstellen", "f(x) = x³ + 3x: Grad 3, nur eine Nullstelle, keine Extremstelle (auch das ist bei Grad 3 möglich)"],
+      tasks: [
+        { t: "mc", q: "Eine Polynomfunktion fünften Grades besitzt …", o: ["höchstens 5 Nullstellen und höchstens 4 Extremstellen", "genau 5 Nullstellen und genau 4 Extremstellen", "mindestens 5 Nullstellen", "höchstens 4 Nullstellen und höchstens 5 Extremstellen"], a: 0, ex: "höchstens n bzw. n − 1" },
+        { t: "num", q: "Gib den kleinstmöglichen Grad der abgebildeten Polynomfunktion an.", plot: { x: [-3.5, 3.5], y: [-4, 3], fns: [{ f: function (x) { return 0.25 * x * x * x * x - 2 * x * x + 1; } }] }, a: 4, ex: "Drei Extremstellen → mindestens Grad 4" },
+        { t: "mc", q: "Kreuze die <b>beiden</b> richtigen Aussagen an.", o: ["Eine Polynomfunktion vierten Grades hat mindestens drei Extremstellen.", "Eine Polynomfunktion dritten Grades hat entweder keine Extremstelle oder ein Minimum und ein Maximum.", "Eine quadratische Funktion hat mindestens eine Nullstelle.", "Eine Polynomfunktion zweiten Grades hat genau eine Extremstelle.", "Eine Polynomfunktion vierten Grades hat mindestens vier Nullstellen."], a: [1, 3], ex: "„höchstens“, nicht „mindestens“; Parabeln haben genau einen Scheitel." },
+        { t: "mc", q: "Ein Graph geht durch A(−1|−3), B(0|1), C(2|−3), D(3|1). Kleinstmöglicher Grad?", o: ["3", "2", "4", "1"], a: 0, ex: "Hinauf, hinunter, hinauf → mindestens zwei Extremstellen → Grad 3" }
+      ] },
+    { id: "pf-werte", ch: "5", name: "Funktionswerte und Argumente berechnen", ref: "M314", page: 79,
+      merke: "Funktionswert: x einsetzen. Argument (x gesucht): Gleichung f(x) = c lösen; bei quadratischen mit der kleinen Lösungsformel x = −" + fr("p", "2") + " ± " + rt("", "(p/2)² − q") + ".",
+      muster: ["f(x) = x² − 6x + 8", "f(3) = 9 − 18 + 8 = −1", "f(x) = 24 → x² − 6x − 16 = 0 → x = 3 ± " + rt("", "9 + 16") + " → x₁ = 8, x₂ = −2"],
+      tasks: [
+        { t: "num", q: "f(x) = x² − 4x − 21. Berechne f(−5).", a: 24, ex: "25 + 20 − 21 = 24" },
+        { t: "num", q: "Gib beide Nullstellen von f(x) = x² − 4x − 21 an (mit ; trennen).", a: [7, -3], ex: "x = 2 ± √(4 + 21) = 2 ± 5" },
+        { t: "num", q: "An welchen Stellen nimmt f(x) = x² + 12x + 27 den Wert 315 an? (beide, mit ; trennen)", a: [12, -24], ex: "x² + 12x − 288 = 0 → x = −6 ± √(36 + 288) = −6 ± 18" },
+        { t: "num", q: "h(t) = 1 + 20t − 5t². Wann trifft der Körper auf den Boden? (2 Dezimalen)", a: 4.05, tol: 0.01, unit: "s", ex: "t² − 4t − 0,2 = 0 → t = 2 + √4,2 ≈ 4,05 s" }
+      ] },
+    { id: "pf-modell", ch: "5", name: "Polynomfunktionen als Modell einsetzen", ref: "Aufg. 317, 327, 335", page: 80,
+      merke: "Im Kontext: Funktionswert = Größe zum Zeitpunkt (mit Einheit!), f(0) = Startwert bzw. Fixkosten, f(x) = c lösen = „wann wird der Wert c erreicht?“.",
+      muster: ["Druck p(t) = " + fr("5", "108") + "t³ − " + fr("5", "12") + "t² + 7 (bar, min)", "p(t) = 7 → t² · (" + fr("5", "108") + "t − " + fr("5", "12") + ") = 0 → t = 0 oder t = 9", "Nach 9 Minuten ist der Druck wieder 7 bar wie am Anfang."],
+      tasks: [
+        { t: "num", q: "p(t) = " + fr("5", "108") + "t³ − " + fr("5", "12") + "t² + 7. Wie groß ist der Druck nach 6 Minuten (in bar)?", a: 2, unit: "bar", ex: "10 − 15 + 7 = 2 bar" },
+        { t: "num", q: "K(x) = 0,1x³ − 5x² + 85x + 120. Wie hoch sind die Fixkosten?", a: 120, unit: "€", ex: "K(0) = 120" },
+        { t: "num", q: "Puls f(t) = −" + fr("t⁴", "250") + " + " + fr("63t³", "250") + " − " + fr("1277t²", "250") + " + " + fr("1857t", "50") + " + " + fr("1594", "25") + ". Puls zu Beginn (gerundet)?", a: 64, tol: 0.5, ex: "f(0) = 1594/25 = 63,76 ≈ 64 Schläge pro Minute" }
+      ] },
+
+    // ===== Kapitel 8 Folgen =====
+    { id: "fo-explizit", ch: "8", name: "Folgen explizit darstellen", ref: "M480", page: 127,
+      merke: "Explizit: Ein Term für das n-te Glied aₙ. Für n der Reihe nach 1, 2, 3, … einsetzen. Achtung: Beginnt eine Folge bei a₀, ist a₃ das 4. Glied.",
+      muster: ["aₙ = n²: a₁ = 1, a₂ = 4, a₃ = 9, a₄ = 16, a₅ = 25 (Quadratzahlen)"],
+      tasks: [
+        { t: "num", q: "aₙ = 2n² + 1. Berechne a₄.", a: 33, ex: "2 · 16 + 1 = 33" },
+        { t: "mc", q: "Welcher Term passt zu ⟨1, 7, 17, 31, 49, …⟩?", o: ["aₙ = 2n² − 1", "aₙ = n³ − 0,5", "aₙ = " + fr("3n − 4", "2"), "aₙ = n² + 1"], a: 0, ex: "n = 3: 18 − 1 = 17 ✓" },
+        { t: "mc", q: "„Die Hälfte der um 1 vermehrten Quadratzahlen“:", o: ["aₙ = " + fr("n² + 1", "2"), "aₙ = " + fr("n²", "2") + " + 1", "aₙ = " + fr("(n + 1)²", "2"), "aₙ = 2n² + 1"], a: 0, ex: "Quadratzahl + 1, dann halbieren" }
+      ] },
+    { id: "fo-rekursiv", ch: "8", name: "Folgen rekursiv darstellen", ref: "M488", page: 128,
+      merke: "Rekursiv: Eine Vorschrift, wie man ein Glied aus dem vorhergehenden berechnet (Rekursionsformel) plus ein Startwert. Beispiel aₙ₊₁ = aₙ − 2, a₁ = 3.",
+      muster: ["aₙ₊₁ = aₙ − 2 mit a₁ = 3", "a₂ = 3 − 2 = 1, a₃ = 1 − 2 = −1, a₄ = −1 − 2 = −3"],
+      tasks: [
+        { t: "num", q: "a₁ = 3, aₙ₊₁ = 2aₙ + 1. Berechne a₄.", a: 31, ex: "3 → 7 → 15 → 31" },
+        { t: "mc", q: "Rekursive Darstellung von aₙ = 4n − 5:", o: ["aₙ₊₁ = aₙ + 4, a₁ = −1", "aₙ₊₁ = aₙ − 5, a₁ = 4", "aₙ₊₁ = 4aₙ − 5, a₁ = −1", "aₙ₊₁ = aₙ + 4, a₁ = −5"], a: 0, ex: "Jedes Glied ist um 4 größer; a₁ = 4 − 5 = −1" },
+        { t: "mc", q: "Explizite Darstellung von aₙ₊₁ = aₙ + 3, a₁ = 4:", o: ["aₙ = 3n + 1", "aₙ = 4n + 3", "aₙ = 3n + 4", "aₙ = 4 + 3n²"], a: 0, ex: "4, 7, 10, … → 3n + 1" }
+      ] },
+    { id: "fo-graph", ch: "8", name: "Folgen graphisch darstellen (als Funktion)", ref: "M495, M497", page: 130,
+      merke: "Eine Folge ist eine Funktion mit D = ℕ\\{0}: jedem n wird aₙ zugeordnet. Man zeichnet die Punkte (n|aₙ) ins Koordinatensystem, <b>ohne</b> sie zu verbinden, oder die Glieder als Punkte auf der Zahlengeraden.",
+      muster: ["aₙ = " + fr("4n − 1", "n") + ": a₁ = 3, a₂ = 3,5, a₃ ≈ 3,67, a₄ = 3,75, a₅ = 3,8", "Punkte (1|3), (2|3,5), (3|3,67), (4|3,75), (5|3,8) einzeichnen"],
+      tasks: [
+        { t: "mc", q: "Welche Folge ist dargestellt?", plot: { x: [0, 8], y: [0, 0.6], ystep: 0.1, pts: [1, 2, 3, 4, 5, 6, 7].map(function (n) { return [n, Math.pow(0.5, n)]; }) }, o: ["aₙ = 0,5<sup>n</sup>", "aₙ = 0,5n", "aₙ = " + fr("1", "(2n)²"), "aₙ = 2<sup>n</sup>"], a: 0, ex: "0,5; 0,25; 0,125; … halbiert sich immer" },
+        { t: "mc", q: "Als Funktion aufgefasst hat eine Folge die Definitionsmenge …", o: ["ℕ\\{0}", "ℝ", "ℝ⁺", "ℤ"], a: 0, ex: "Merke S. 129" },
+        { t: "mc", q: "Man zeichnet die Punkte (n|aₙ) und …", o: ["verbindet sie nicht", "verbindet sie mit einer Linie", "zeichnet eine Parabel durch", "spiegelt sie an der x-Achse"], a: 0, ex: "Zwischen den n gibt es keine Glieder." }
+      ] },
+    { id: "fo-mono", ch: "8", name: "Monotonie von Folgen vermuten und beweisen", ref: "M501, M503", page: 131,
+      merke: "Streng monoton steigend: aₙ " + LT + " aₙ₊₁ für alle n. Beweis: Ungleichung aₙ " + LT + " aₙ₊₁ ansetzen, umformen, bis eine für alle n wahre Aussage dasteht. Nicht monoton: ein Gegenbeispiel genügt (erst fallend, dann steigend).",
+      muster: ["aₙ = " + fr("4n − 1", "n") + ", Glieder 3; 3,5; 3,67 … → Vermutung: steigend", fr("4n − 1", "n") + " " + LT + " " + fr("4(n + 1) − 1", "n + 1") + " &nbsp; | · n(n + 1) " + GT + " 0", "(4n − 1)(n + 1) " + LT + " (4n + 3)n → 4n² + 3n − 1 " + LT + " 4n² + 3n → −1 " + LT + " 0 ✓", "Wahr für alle n → streng monoton steigend"],
+      tasks: [
+        { t: "mc", q: "Beim Beweis für aₙ " + LT + " aₙ₊₁ kommt am Ende −1 " + LT + " 0 heraus. Was folgt?", o: ["Die Folge ist streng monoton steigend.", "Die Folge ist streng monoton fallend.", "Der Beweis ist falsch.", "Die Folge ist konstant."], a: 0, ex: "Die Aussage ist für alle n wahr." },
+        { t: "mc", q: "aₙ = n² − 8n + 10: a₃ = −5, a₄ = −6, a₅ = −5. Also ist die Folge …", o: ["nicht monoton", "streng monoton fallend", "streng monoton steigend", "alternierend"], a: 0, ex: "Erst fällt sie, dann steigt sie." },
+        { t: "mc", q: "aₙ = " + fr("5n + 1", "2 + 3n") + " ist …", o: ["streng monoton steigend", "streng monoton fallend", "konstant", "nicht monoton"], a: 0, ex: "1,2; 1,375; 1,45; … Beweis führt auf 5 < 12" }
+      ] },
+    { id: "fo-schranke", ch: "8", name: "Schranken von Folgen", ref: "M505", page: 132,
+      merke: "s ist eine <b>untere Schranke</b>, wenn s ≤ aₙ für alle n; S eine <b>obere Schranke</b>, wenn aₙ ≤ S. Mit beiden ist die Folge beschränkt. Nachweis: Ungleichung ansetzen und umformen.",
+      muster: ["aₙ = " + fr("3n − 2", "n") + " liegt in [1; 3]?", "1 ≤ " + fr("3n − 2", "n") + " → n ≤ 3n − 2 → 1 ≤ n ✓", fr("3n − 2", "n") + " ≤ 3 → 3n − 2 ≤ 3n → −2 ≤ 0 ✓", "1 ist untere, 3 obere Schranke."],
+      tasks: [
+        { t: "mc", q: "aₙ = " + fr("3n − 2", "n") + ". Welches Paar sind Schranken?", o: ["untere 1, obere 3", "untere 0, obere 2", "untere 3, obere 1", "keine Schranken"], a: 0, ex: "a₁ = 1, die Glieder nähern sich 3." },
+        { t: "mc", q: "aₙ = " + fr("7", "1 + n²") + ": größte untere und kleinste obere Schranke?", o: ["0 und 3,5", "0 und 7", "3,5 und 7", "1 und 3,5"], a: 0, ex: "a₁ = 3,5 ist das größte Glied, die Glieder gehen gegen 0." },
+        { t: "mc", q: "aₙ = 1 + (−1)<sup>n</sup> ist …", o: ["beschränkt (0 ≤ aₙ ≤ 2)", "nach oben unbeschränkt", "nach unten unbeschränkt", "konvergent gegen 1"], a: 0, ex: "Die Glieder sind abwechselnd 0 und 2." }
+      ] },
+    { id: "fo-grenz", ch: "8", name: "Grenzwert einer Folge bestimmen, Nullfolgen", ref: "M512, S. 134–135", page: 134,
+      merke: "a ist Grenzwert, wenn für jedes ε " + GT + " 0 ab einem Index n₀ alle Glieder |aₙ − a| " + LT + " ε erfüllen. Nullfolgen: " + fr("Zahl", "Polynom in n") + ", Bruch mit kleinerem Grad oben, k · qⁿ mit −1 " + LT + " q " + LT + " 1. „Kochrezept“: Zähler und Nenner durch die höchste Potenz von n dividieren, Nullfolgen fallen weg.",
+      muster: ["aₙ = " + fr("6n", "1 + 2n") + ", a = 3, ε = 0,001", "|" + fr("6n", "1 + 2n") + " − 3| = " + fr("3", "1 + 2n") + " " + LT + " 0,001 → 3 " + LT + " 0,001 + 0,002n → n " + GT + " 1499,5", "n₀ = 1500: ab a₁₅₀₀ liegen alle Glieder in der ε-Umgebung.", "Kochrezept: lim " + fr("−7n² + 2", "n² + 4n − 1") + " = lim " + fr("−7 + 2/n²", "1 + 4/n − 1/n²") + " = −7"],
+      tasks: [
+        { t: "num", q: "Bestimme den Grenzwert von aₙ = " + fr("16n", "4n + 3") + ".", a: 4, ex: "Durch n dividieren: 16/(4 + 3/n) → 4" },
+        { t: "num", q: "Bestimme den Grenzwert von aₙ = " + fr("n² + 2", "2n² + n − 3") + ".", a: 0.5, ex: "Durch n²: (1 + 2/n²)/(2 + 1/n − 3/n²) → 1/2" },
+        { t: "num", q: "aₙ = " + fr("6n", "1 + 2n") + ", Grenzwert 3, ε = 0,01. Ab welchem Index n₀ liegen alle weiteren Glieder in der ε-Umgebung?", a: 150, ex: "3/(1 + 2n) < 0,01 → 1 + 2n > 300 → n > 149,5 → n₀ = 150" },
+        { t: "mc", q: "Kreuze die <b>beiden</b> Nullfolgen an.", o: ["aₙ = " + fr("2", "3n² − 1"), "aₙ = " + fr("n²", "n² + 4"), "aₙ = 1,2<sup>n</sup>", "aₙ = 5 · 1,3<sup>n</sup>", "aₙ = −2 · 0,9<sup>n</sup>"], a: [0, 4], ex: "n²/(n² + 4) → 1; 1,2ⁿ und 1,3ⁿ wachsen." }
+      ] },
+    { id: "fo-arith", ch: "8", name: "Arithmetische Folgen", ref: "M526, M532", page: 136,
+      merke: "Differenz d aufeinanderfolgender Glieder ist konstant. Rekursiv: aₙ₊₁ = aₙ + d mit a₁. Explizit: aₙ = a₁ + (n − 1) · d. Graph: Punkte auf einer Geraden. Jedes Glied ist das arithmetische Mittel seiner Nachbarn.",
+      muster: ["a₁ = 4, d = −3: aₙ = 4 + (n − 1)·(−3) = 7 − 3n", "a₁₀₀ = 7 − 300 = −293", "a₁ … a₇: 4, 1, −2, −5, −8, −11, −14 (auf einer Geraden)"],
+      tasks: [
+        { t: "num", q: "a₁ = 10, d = −4. Berechne a₅₀.", a: -186, ex: "10 + 49 · (−4) = −186" },
+        { t: "mc", q: "Explizite Darstellung für a₁ = 6, d = −2:", o: ["aₙ = −2n + 8", "aₙ = 6 − 2n", "aₙ = 6n − 2", "aₙ = −2n + 6"], a: 0, ex: "6 + (n − 1)(−2) = −2n + 8" },
+        { t: "num", q: "Leiter: 1. Sprosse in 30 cm Höhe, 9. Sprosse in 210 cm, gleiche Abstände. Wie groß ist der Abstand d in cm?", a: 22.5, unit: "cm", ex: "a₉ = a₁ + 8d → 210 = 30 + 8d → d = 22,5" },
+        { t: "mc", q: "Kreuze die <b>beiden</b> arithmetischen Folgen an.", o: ["⟨−3, −11, −19, −27, …⟩", "⟨2; −2,3; −3,4; −4; …⟩", "⟨2,5; 3; 3,5; 4; 5; …⟩", "⟨2, 4, 8, 16, …⟩", "⟨2, −1, −4, −7, …⟩"], a: [0, 4], ex: "d = −8 bzw. d = −3; bei 2,5 … 5 passt der letzte Schritt nicht." }
+      ] },
+    { id: "fo-geom", ch: "8", name: "Geometrische Folgen", ref: "M543, M550, M557", page: 139,
+      merke: "Quotient q aufeinanderfolgender Glieder ist konstant (q ≠ 0). Rekursiv: bₙ₊₁ = bₙ · q mit b₁. Explizit: bₙ = b₁ · q<sup>n−1</sup> (ab b₀: bₙ = b₀ · qⁿ, z.B. Kapital). q " + LT + " 0 → Vorzeichen wechselt. Für q " + GT + " 0 liegen die Punkte auf einer Exponentialfunktion.",
+      muster: ["b₁ = 3, q = 2: 3, 6, 12, 24, 48; bₙ = 3 · 2<sup>n−1</sup>", "b₃ = 20, b₅ = 80: b₅ = b₃ · q² → q² = 4 → q = ±2; 20 = b₁ · 4 → b₁ = 5 (M557)"],
+      tasks: [
+        { t: "num", q: "b₁ = 3, q = 2. Berechne b₆.", a: 96, ex: "3 · 2⁵ = 96" },
+        { t: "num", q: "b₃ = 16, b₆ = −128. Berechne q.", a: -2, ex: "q³ = −128 : 16 = −8 → q = −2" },
+        { t: "num", q: "1200 € werden mit dem Aufzinsungsfaktor 1,012 angelegt. Kapital nach 5 Jahren (2 Dezimalen)?", a: 1273.75, tol: 0.05, unit: "€", ex: "1200 · 1,012⁵ ≈ 1273,75 €" },
+        { t: "mc", q: "Kreuze die <b>beiden</b> geometrischen Folgen an.", o: ["⟨2, 4, 8, 10, 12, …⟩", "⟨10; 5; 2,5; 1,25; …⟩", "⟨−3, 0, 3, 6, …⟩", "⟨3, −6, 12, −24, …⟩", "⟨2, −4, −8, 16, …⟩"], a: [1, 3], ex: "q = 0,5 bzw. q = −2" }
+      ] }
+  ];
+
+  // ---------- Probe-SA: two versions, Teil 1 (12 × 1 P) and Teil 2 (3 × 4 P) ----------
+  function cubicA(x) { return (-x * x * x + 12 * x) / 4; }
+  var SA = {
+    A: { name: "Probe-SA A", parts: [
+      { title: "Teil 1", items: [
+        { goal: "p-zehner", t: "mc", q: "Kreuze die <b>beiden</b> Zahlen an, die gleich 0,00072 sind.", o: ["7,2 · 10<sup>−4</sup>", "72 · 10<sup>−5</sup>", "7,2 · 10<sup>−3</sup>", "0,72 · 10<sup>−2</sup>", "720 · 10<sup>−5</sup>"], a: [0, 1], ex: "0,00072 = 7,2·10⁻⁴ = 72·10⁻⁵; die anderen sind 0,0072." },
+        { goal: "p-neg", t: "mc", q: "Welcher Term ist gleich (−2x²y<sup>−1</sup>)<sup>−3</sup>?", o: ["−" + fr("y³", "8x⁶"), fr("y³", "8x⁶"), "−" + fr("8x⁶", "y³"), "−" + fr("y³", "6x⁶")], a: 0, ex: "1/(−2x²y⁻¹)³ = 1/(−8x⁶y⁻³) = −y³/(8x⁶)" },
+        { goal: "p-partiell", t: "mc", q: "Ziehe teilweise die Wurzel: " + rt("4", "a⁹b⁴"), o: ["a²b · " + rt("4", "a"), "a² · " + rt("4", "ab⁴"), "a⁵b", "a<sup>4/9</sup> · b"], a: 0, ex: "a⁹ = a⁸·a → a²·⁴√a, b⁴ → b" },
+        { goal: "u-loesen", t: "mc", q: "Lösungsmenge von 5 − 3x ≥ 2x − 10 in ℝ:", o: ["(−∞; 3]", "[3; ∞)", "(−∞; 3)", "(−∞; −3]"], a: 0, ex: "−5x ≥ −15 → : (−5), Zeichen umdrehen → x ≤ 3" },
+        { goal: "u-text", t: "num", q: "Ein Handytarif kostet 9,90 € Grundgebühr plus 0,08 € pro MB. Die Rechnung soll höchstens 25 € betragen. Wie viele ganze MB darf man höchstens verbrauchen?", a: 188, unit: "MB", ex: "9,90 + 0,08x ≤ 25 → x ≤ 188,75 → höchstens 188 MB" },
+        { goal: "f-extrem", t: "mc", q: "Abgebildet ist f auf [−3; 3]. Kreuze die <b>beiden</b> richtigen Aussagen an.", plot: { x: [-3.5, 3.5], y: [-5, 5], fns: [{ f: cubicA, d: [-3, 3], ends: true }] }, o: ["f ist in [−2; 2] streng monoton steigend.", "f hat an der Stelle 2 ein lokales Maximum.", "f hat an der Stelle 3 ein lokales Minimum.", "f ist eine gerade Funktion.", "f ist in [2; 3] streng monoton steigend."], a: [0, 1], ex: "Randstellen sind keine lokalen Extremstellen; f ist ungerade; nach x = 2 fällt f." },
+        { goal: "f-aend", t: "num", q: "Berechne die mittlere Änderungsrate von f(x) = x² − 3 im Intervall [1; 4].", a: 5, ex: "(13 − (−2)) : 3 = 5" },
+        { goal: "f-mehr", t: "mc", q: "V(r, h) = r² · π · h. Der Radius wird verdoppelt, die Höhe halbiert. Wie ändert sich V?", o: ["V verdoppelt sich.", "V bleibt gleich.", "V vervierfacht sich.", "V halbiert sich."], a: 0, ex: "4 · 0,5 = 2" },
+        { goal: "f-umkehr", t: "mc", q: "Umkehrfunktion von f(x) = " + fr("x − 4", "2") + ":", o: ["f⁻¹(x) = 2x + 4", "f⁻¹(x) = 2x − 4", "f⁻¹(x) = " + fr("x + 4", "2"), "f⁻¹(x) = " + fr("x", "2") + " − 4"], a: 0, ex: "y = (x − 4)/2 → x = 2y + 4, tauschen" },
+        { goal: "pf-param", t: "mc", q: "Der Graph gehört zu f(x) = a · x<sup>r</sup> + b. Welche Gleichung passt?", plot: { x: [-2.5, 2.5], y: [-3, 6], fns: [{ f: function (x) { return 2 - x * x * x; } }] }, o: ["f(x) = −x³ + 2", "f(x) = x³ + 2", "f(x) = −x³ − 2", "f(x) = −x² + 2"], a: 0, ex: "Fallende S-Kurve → a < 0, r = 3; geht durch (0|2) → b = 2" },
+        { goal: "pf-grad", t: "mc", q: "Eine Polynomfunktion dritten Grades hat …", o: ["höchstens 3 Nullstellen und höchstens 2 Extremstellen", "genau 3 Nullstellen und genau 2 Extremstellen", "mindestens 1 Nullstelle und mindestens 2 Extremstellen", "höchstens 2 Nullstellen und höchstens 3 Extremstellen"], a: 0, ex: "höchstens n bzw. n − 1" },
+        { goal: "fo-arith", t: "num", q: "Arithmetische Folge mit a₁ = 7 und d = 2,5. Berechne a₂₀.", a: 54.5, ex: "7 + 19 · 2,5 = 54,5" }
+      ] },
+      { title: "Teil 2", groups: [
+        { title: "Wurf vom Turm", goal: "f-kontext", ctx: "Ein Ball wird von einem Turm geworfen. Seine Höhe ist h(t) = 20 + 15t − 5t² (h in Metern, t in Sekunden).", sub: [
+          { goal: "f-kontext", t: "num", q: "a) Nach wie vielen Sekunden erreicht der Ball den höchsten Punkt?", a: 1.5, unit: "s", ex: "t = 15 : 10 = 1,5 s" },
+          { goal: "f-kontext", t: "num", q: "b) Wie hoch ist der Ball dort?", a: 31.25, unit: "m", ex: "h(1,5) = 20 + 22,5 − 11,25 = 31,25 m" },
+          { goal: "pf-werte", t: "num", q: "c) Nach wie vielen Sekunden trifft der Ball auf dem Boden auf?", a: 4, unit: "s", ex: "5t² − 15t − 20 = 0 → t² − 3t − 4 = 0 → t = 4 (−1 ist nicht sinnvoll)" },
+          { goal: "f-mono", t: "open", q: "d) Gib das Monotonieverhalten von h in [0; 4] an und deute es im Kontext.", ex: "Streng monoton steigend in [0; 1,5]: Der Ball steigt. Streng monoton fallend in [1,5; 4]: Der Ball fällt bis zum Boden." }
+        ] },
+        { title: "Taschengeld und Sparbuch", goal: "fo-arith", ctx: "Lena bekommt im 1. Monat 20 € Taschengeld und danach jeden Monat 1,50 € mehr. Max legt 500 € auf ein Sparbuch mit 2 % Zinsen pro Jahr (keine Abhebungen).", sub: [
+          { goal: "fo-arith", t: "mc", q: "a) Welche explizite Darstellung beschreibt Lenas Taschengeld im n-ten Monat?", o: ["aₙ = 20 + (n − 1) · 1,5", "aₙ = 20 · 1,5<sup>n−1</sup>", "aₙ = 20 + 1,5n", "aₙ = 1,5 + 20(n − 1)"], a: 0, ex: "Arithmetisch mit a₁ = 20 und d = 1,5" },
+          { goal: "fo-arith", t: "num", q: "b) Wie viel Taschengeld bekommt Lena im 12. Monat?", a: 36.5, unit: "€", ex: "20 + 11 · 1,5 = 36,50 €" },
+          { goal: "fo-geom", t: "mc", q: "c) Welche Formel gibt Max' Kapital nach n Jahren an?", o: ["Kₙ = 500 · 1,02<sup>n</sup>", "Kₙ = 500 + 1,02n", "Kₙ = 500 · 0,02<sup>n</sup>", "Kₙ = 500 · 1,2<sup>n</sup>"], a: 0, ex: "Geometrisch mit q = 1,02 (ab K₀ = 500)" },
+          { goal: "fo-geom", t: "num", q: "d) Berechne Max' Kapital nach 10 Jahren (2 Dezimalen).", a: 609.5, tol: 0.05, unit: "€", ex: "500 · 1,02¹⁰ ≈ 609,50 €" }
+        ] },
+        { title: "Eine Folge untersuchen", goal: "fo-grenz", ctx: "Gegeben ist die Folge aₙ = " + fr("2n + 3", "n + 1") + ".", sub: [
+          { goal: "fo-explizit", t: "num", q: "a) Berechne a₃.", a: 2.25, ex: "9/4 = 2,25" },
+          { goal: "fo-mono", t: "open", q: "b) Stelle eine Vermutung über das Monotonieverhalten auf und beweise sie.", ex: "Glieder 2,5; 2,33; 2,25 → Vermutung streng monoton fallend. aₙ > aₙ₊₁ ⇔ (2n + 3)/(n + 1) > (2n + 5)/(n + 2) ⇔ (2n + 3)(n + 2) > (2n + 5)(n + 1) ⇔ 2n² + 7n + 6 > 2n² + 7n + 5 ⇔ 6 > 5 ✓ (wahr für alle n)" },
+          { goal: "fo-grenz", t: "num", q: "c) Bestimme den Grenzwert der Folge.", a: 2, ex: "Durch n dividieren: (2 + 3/n)/(1 + 1/n) → 2" },
+          { goal: "fo-grenz", t: "num", q: "d) Ab welchem Index n₀ liegen alle weiteren Glieder in der 0,01-Umgebung um den Grenzwert?", a: 100, ex: "|aₙ − 2| = 1/(n + 1) < 0,01 → n + 1 > 100 → n > 99 → n₀ = 100" }
+        ] }
+      ] }
+    ] },
+    B: { name: "Probe-SA B", parts: [
+      { title: "Teil 1", items: [
+        { goal: "p-zehner", t: "num", q: "Ein Atom hat den Durchmesser 1 · 10<sup>−10</sup> m. Wie viele solche Atome passen nebeneinander auf 1 mm?", a: 1e7, ex: "10⁻³ : 10⁻¹⁰ = 10⁷" },
+        { goal: "p-neg", t: "mc", q: "(a³b<sup>−2</sup>)² · a<sup>−4</sup> =", o: [fr("a²", "b⁴"), "a²b⁴", fr("a¹⁰", "b⁴"), fr("1", "a²b⁴")], a: 0, ex: "a⁶b⁻⁴ · a⁻⁴ = a²b⁻⁴" },
+        { goal: "p-wurzel", t: "mc", q: "x<sup>−2/3</sup> =", o: [fr("1", rt("3", "x²")), "−" + rt("3", "x²"), fr("1", rt("", "x³")), rt("3", "−x²")], a: 0, ex: "Kehrwert von ∛x²" },
+        { goal: "u-menge", t: "mc", q: "Lösungsmenge von 2(x + 3) " + GT + " 5x − 6 mit G = ℕ:", o: ["{0, 1, 2, 3}", "{1, 2, 3}", "{0, 1, 2, 3, 4}", "{4, 5, 6, …}"], a: 0, ex: "−3x > −12 → x < 4" },
+        { goal: "u-system", t: "mc", q: "Löse in ℝ: 3x − 2 " + LT + " −8 ∧ 2 − 4x " + GT + " −1", o: ["(−∞; −2)", "(−2; 0,75)", "(0,75; ∞)", "(−∞; 0,75)"], a: 0, ex: "x < −2 und x < 0,75 → x < −2" },
+        { goal: "f-sym", t: "mc", q: "f(x) = x⁴ − 2x². Kreuze die <b>beiden</b> richtigen Aussagen an.", o: ["f ist gerade.", "f ist ungerade.", "f(−2) = f(2)", "f(−x) = −f(x) für alle x", "f ist periodisch."], a: [0, 2], ex: "Nur gerade Exponenten → symmetrisch zur y-Achse." },
+        { goal: "f-aend", t: "mc", q: "Ein Preis steigt von 80 € auf 92 €. Die relative Änderung beträgt …", o: ["+15 %", "+12 %", "+1,15 %", "+12 €"], a: 0, ex: "12 : 80 = 0,15" },
+        { goal: "f-verkett", t: "num", q: "f(x) = 3x + 1, g(x) = x². Berechne (g∘f)(2).", a: 49, ex: "f(2) = 7, g(7) = 49" },
+        { goal: "f-extrem", t: "mc", q: "Abgebildet ist f(x) = x² − 4x + 5. Kreuze die <b>beiden</b> richtigen Aussagen an.", plot: { x: [-1.5, 5.5], y: [-1, 10], ystep: 2, fns: [{ f: function (x) { return x * x - 4 * x + 5; } }] }, o: ["f ist in [−1; 3] nicht monoton.", "f ist in [2; 4] streng monoton fallend.", "f hat an der Stelle −2 ein lokales Maximum.", "An der Stelle 2 liegt eine globale Minimumstelle.", "f schneidet die x-Achse zweimal."], a: [0, 3], ex: "Scheitel (2|1): links fallend, rechts steigend, keine Nullstellen." },
+        { goal: "pf-param", t: "num", q: "f(x) = a · x<sup>−1</sup> + b geht durch P(1|5) und Q(2|3). Bestimme a.", a: 4, ex: "a + b = 5 und a/2 + b = 3 → a/2 = 2 → a = 4 (b = 1)" },
+        { goal: "pf-grad", t: "mc", q: "Gib den kleinstmöglichen Grad der abgebildeten Polynomfunktion an.", plot: { x: [-3, 3], y: [-3, 3], fns: [{ f: function (x) { return (x * x * x - 4 * x) / 2; } }] }, o: ["3", "2", "4", "5"], a: 0, ex: "Zwei Extremstellen, drei Nullstellen → Grad 3" },
+        { goal: "fo-geom", t: "num", q: "Geometrische Folge mit b₁ = 5 und q = −2. Berechne b₅.", a: 80, ex: "5 · (−2)⁴ = 80" }
+      ] },
+      { title: "Teil 2", groups: [
+        { title: "Kostenfunktion", goal: "pf-modell", ctx: "Die Kosten für die Produktion von x Stück sind K(x) = 0,02x³ − 1,2x² + 30x + 200 (K in €).", sub: [
+          { goal: "pf-modell", t: "num", q: "a) Wie hoch sind die Fixkosten?", a: 200, unit: "€", ex: "K(0) = 200 €" },
+          { goal: "pf-modell", t: "num", q: "b) Berechne die Kosten für 20 Stück.", a: 480, unit: "€", ex: "160 − 480 + 600 + 200 = 480 €" },
+          { goal: "f-aend", t: "num", q: "c) Berechne die mittlere Änderungsrate der Kosten von 10 auf 30 Stück.", a: 8, unit: "€/Stück", ex: "K(10) = 400, K(30) = 560 → 160 : 20 = 8 € pro Stück" },
+          { goal: "pf-grad", t: "open", q: "d) Wie viele Extremstellen kann K höchstens haben? Begründe.", ex: "Höchstens 2, denn K ist eine Polynomfunktion 3. Grades, und eine Polynomfunktion n-ten Grades hat höchstens n − 1 Extremstellen." }
+        ] },
+        { title: "Rechteck", goal: "f-extrem", ctx: "Ein Rechteck hat den Umfang 20 cm. Ist eine Seite x cm lang, ist die andere (10 − x) cm lang. Der Flächeninhalt ist A(x) = x · (10 − x).", sub: [
+          { goal: "f-kontext", t: "mc", q: "a) Welche Definitionsmenge ist sinnvoll?", o: ["(0; 10)", "[0; 20]", "ℝ", "(0; 20)"], a: 0, ex: "Beide Seiten müssen positiv sein: 0 < x < 10." },
+          { goal: "f-extrem", t: "num", q: "b) Für welches x ist der Flächeninhalt am größten?", a: 5, unit: "cm", ex: "Scheitel der Parabel −x² + 10x bei x = 5 (Quadrat)" },
+          { goal: "pf-werte", t: "num", q: "c) Für welche x ist A(x) = 16 cm²? (beide, mit ; trennen)", a: [2, 8], ex: "x² − 10x + 16 = 0 → x = 2 oder x = 8" },
+          { goal: "f-mehr", t: "mc", q: "d) Für ein Quadrat gilt A(a) = a². Die Seite wird verdreifacht. Der Flächeninhalt wird …", o: ["verneunfacht", "verdreifacht", "versechsfacht", "nicht verändert"], a: 0, ex: "(3a)² = 9a²" }
+        ] },
+        { title: "Mietwagen", goal: "u-text", ctx: "Firma A verlangt pro Tag 40 € plus 0,30 € pro km. Firma B verlangt 25 € plus 0,45 € pro km.", sub: [
+          { goal: "u-text", t: "mc", q: "a) Mit welcher Ungleichung berechnet man, wann Firma A günstiger ist (x … gefahrene km)?", o: ["40 + 0,3x " + LT + " 25 + 0,45x", "40 + 0,3x " + GT + " 25 + 0,45x", "40x + 0,3 " + LT + " 25x + 0,45", "0,3x " + LT + " 0,45x"], a: 0, ex: "Kosten A < Kosten B" },
+          { goal: "u-text", t: "num", q: "b) Ab mehr als wie vielen km ist Firma A günstiger?", a: 100, unit: "km", ex: "15 < 0,15x → x > 100" },
+          { goal: "u-text", t: "open", q: "c) Schreibe einen Antwortsatz, der das Ergebnis im Kontext deutet.", ex: "Fährt man mehr als 100 km pro Tag, ist Firma A günstiger; bei weniger als 100 km ist Firma B günstiger (bei genau 100 km kosten beide 70 €)." },
+          { goal: "fo-geom", t: "num", q: "d) Firma A erhöht den Tagespreis jedes Jahr um 3 % (1. Jahr: 40 €). Wie hoch ist er im 5. Jahr (2 Dezimalen)?", a: 45.02, tol: 0.02, unit: "€", ex: "Geometrisch: 40 · 1,03⁴ ≈ 45,02 €" }
+        ] }
+      ] }
+    ] }
+  };
+  var SA_TOTAL = 24;
+  function saGrade(p) { return p >= 21 ? "Sehr gut (1)" : p >= 18 ? "Gut (2)" : p >= 15 ? "Befriedigend (3)" : p >= 12 ? "Genügend (4)" : "Nicht genügend (5)"; }
+
+  // ---------- Helpers ----------
+  var app = document.getElementById("app");
+  var STORE = "mathe-sa-trainer-v1";
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function save(key, val) { try { var s = load(); s[key] = val; localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {} }
+  function goalState() { return load().goals || {}; }
+  function setGoal(id, v) { var g = goalState(); g[id] = v; save("goals", g); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function goalById(id) { for (var i = 0; i < GOALS.length; i++) if (GOALS[i].id === id) return GOALS[i]; return null; }
+  function bookUrl(page) { return "https://a.digi4school.at/ebook/13862/?page=" + (page + 2); }
+  var LETTERS = "ABCDE";
+  var I = {
+    back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>',
+    learn: '<svg viewBox="0 0 24 24"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a1.5 1.5 0 0 0-1.5-1.5H4zM20 5.5h-6a2 2 0 0 0-2 2V19a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg>',
+    exam: '<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>'
+  };
+  function top(title, count) {
+    return '<div class="top"><button type="button" class="back" data-home>' + I.back + 'Übersicht</button>' +
+      (count ? '<span class="count">' + count + "</span>" : "") + "</div>" +
+      (title ? '<p class="label">' + title + "</p>" : "");
+  }
+  function bar(done, total) { return '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? 100 * done / total : 0) + '%"></i></div>'; }
+  var leaveGuard = null;
+  function bindHome() {
+    var b = app.querySelector("[data-home]");
+    if (b) b.onclick = function () { if (leaveGuard && !leaveGuard()) return; leaveGuard = null; stopTimer(); home(); };
+  }
+  function show(html) { app.innerHTML = html; bindHome(); window.scrollTo(0, 0); }
+
+  // ---------- Graphs (inline SVG) ----------
+  function plot(p) {
+    var W = 320, H = 230, L = 26, R = 10, T = 10, B = 22;
+    var x0 = p.x[0], x1 = p.x[1], y0 = p.y[0], y1 = p.y[1];
+    var sx = function (x) { return L + (x - x0) / (x1 - x0) * (W - L - R); };
+    var sy = function (y) { return T + (y1 - y) / (y1 - y0) * (H - T - B); };
+    var xs = p.xstep || 1, ys = p.ystep || 1, s = "", v;
+    for (v = Math.ceil(x0 / xs) * xs; v <= x1 + 1e-9; v += xs) s += '<line class="pl-grid" x1="' + sx(v) + '" y1="' + T + '" x2="' + sx(v) + '" y2="' + (H - B) + '"/>';
+    for (v = Math.ceil(y0 / ys) * ys; v <= y1 + 1e-9; v += ys) s += '<line class="pl-grid" x1="' + L + '" y1="' + sy(v) + '" x2="' + (W - R) + '" y2="' + sy(v) + '"/>';
+    var ax = Math.min(Math.max(0, y0), y1), ay = Math.min(Math.max(0, x0), x1);
+    s += '<line class="pl-axis" x1="' + L + '" y1="' + sy(ax) + '" x2="' + (W - R) + '" y2="' + sy(ax) + '"/>';
+    s += '<line class="pl-axis" x1="' + sx(ay) + '" y1="' + T + '" x2="' + sx(ay) + '" y2="' + (H - B) + '"/>';
+    var lab = function (n) { return String(Math.round(n * 100) / 100).replace(".", ",").replace("-", "−"); };
+    var xl = p.xlab || (x1 - x0 > 9 ? 2 : 1), yl = p.ylab || ys * ((y1 - y0) / ys > 10 ? 2 : 1);
+    for (v = Math.ceil(x0 / xl) * xl; v <= x1 + 1e-9; v += xl) if (Math.abs(v) > 1e-9) s += '<text class="pl-t" x="' + sx(v) + '" y="' + (sy(ax) + 13) + '" text-anchor="middle">' + lab(v) + "</text>";
+    for (v = Math.ceil(y0 / yl) * yl; v <= y1 + 1e-9; v += yl) if (Math.abs(v) > 1e-9) s += '<text class="pl-t" x="' + (sx(ay) - 4) + '" y="' + (sy(v) + 3.5) + '" text-anchor="end">' + lab(v) + "</text>";
+    (p.fns || []).forEach(function (fn) {
+      var a = fn.d ? fn.d[0] : x0, b = fn.d ? fn.d[1] : x1, n = 240, d = "", pen = false;
+      for (var i = 0; i <= n; i++) {
+        var x = a + (b - a) * i / n, y = fn.f(x);
+        if (!isFinite(y) || y < y0 - (y1 - y0) || y > y1 + (y1 - y0)) { pen = false; continue; }
+        var yy = Math.max(y0 - 0.5, Math.min(y1 + 0.5, y));
+        d += (pen ? "L" : "M") + sx(x).toFixed(1) + " " + sy(yy).toFixed(1);
+        pen = true;
+      }
+      s += '<path class="pl-f" d="' + d + '"/>';
+      if (fn.ends) [a, b].forEach(function (x) { s += '<circle class="pl-pt" cx="' + sx(x) + '" cy="' + sy(fn.f(x)) + '" r="3.5"/>'; });
+    });
+    (p.pts || []).forEach(function (pt) { s += '<circle class="pl-pt" cx="' + sx(pt[0]) + '" cy="' + sy(pt[1]) + '" r="4"/>'; });
+    return '<svg class="plot" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Graph"><defs><clipPath id="c"><rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '"/></clipPath></defs><g clip-path="url(#c)">' + s.replace(/<text[^>]*>[^<]*<\/text>/g, "") + "</g>" + (s.match(/<text[^>]*>[^<]*<\/text>/g) || []).join("") + "</svg>";
+  }
+
+  // ---------- Numbers ----------
+  function parseOne(s) {
+    s = s.replace(/\s+/g, "").replace(/,/g, ".");
+    var m = s.match(/^([-+]?\d+(?:\.\d+)?)\/([-+]?\d+(?:\.\d+)?)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    m = s.match(/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/i);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+  function parseList(raw, want) {
+    var s = String(raw).replace(/[−–]/g, "-").replace(/[a-zA-Zₙ]\s*[₀-₉]*\s*=/g, " ");
+    s = s.replace(/\s*(?:·|\*|×|x)\s*10\s*\^?\s*\(?\s*([-+]?\d+)\s*\)?/gi, "e$1").replace(/10\^([-+]?\d+)/g, "1e$1");
+    var parts = s.split(/;|\bund\b|\boder\b|\|/i).map(function (p) { return p.trim(); }).filter(Boolean);
+    if (parts.length < want && /,/.test(s)) {
+      var alt = s.split(/,\s+|,(?=-)/).map(function (p) { return p.trim(); }).filter(Boolean);
+      if (alt.length >= want) parts = alt;
+    }
+    return parts.map(parseOne);
+  }
+  function fmtNum(x) {
+    var ax = Math.abs(x);
+    if (ax !== 0 && (ax >= 1e6 || ax < 1e-3)) {
+      var e = Math.floor(Math.log10(ax)), m = x / Math.pow(10, e);
+      m = Math.round(m * 1000) / 1000;
+      return (m === 1 ? "" : String(m).replace(".", ",").replace("-", "−") + " · ") + "10<sup>" + String(e).replace("-", "−") + "</sup>";
+    }
+    return String(Math.round(x * 10000) / 10000).replace(".", ",").replace("-", "−");
+  }
+
+  // ---------- Tasks ----------
+  var ORD = {}; // display order of the options per task key (answers are shuffled)
+  function taskHtml(t, key) {
+    var h = '<div class="q">' + t.q + "</div>" + (t.plot ? plot(t.plot) : "");
+    if (t.t === "mc") {
+      var multi = Array.isArray(t.a), ord = t.o.map(function (o, i) { return i; });
+      if (!t.keep) ord = shuffle(ord);
+      ORD[key] = ord;
+      h += '<div class="opts" data-k="' + key + '" data-multi="' + (multi ? 1 : 0) + '">' + ord.map(function (i, pos) {
+        return '<button type="button" class="opt" data-i="' + i + '" aria-pressed="false"><span class="k">' + LETTERS[pos] + "</span><span>" + t.o[i] + "</span></button>";
+      }).join("") + "</div>" + (multi ? '<p class="xs muted multi-hint">Kreuze genau ' + t.a.length + " Antworten an.</p>" : "");
+    } else if (t.t === "num") {
+      var many = Array.isArray(t.a);
+      h += '<div class="numrow"><input class="numin" data-k="' + key + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (many ? "z.B. 3; −2" : "Deine Antwort") + '" aria-label="Antwort">' +
+        (t.unit ? '<span class="unit">' + t.unit + "</span>" : "") + "</div>" +
+        '<p class="xs muted multi-hint">Komma oder Punkt geht. ' + (many ? "Mehrere Lösungen mit ; trennen. " : "") + "Zehnerpotenz z.B. 3e12 oder 3·10^12.</p>";
+    } else {
+      h += '<textarea data-k="' + key + '" placeholder="Deine Antwort in Stichworten (am Papier rechnen ist auch gut)"></textarea>';
+    }
+    return h;
+  }
+  function bindTask(root) {
+    root.querySelectorAll(".opts").forEach(function (box) {
+      var multi = box.dataset.multi === "1";
+      box.querySelectorAll(".opt").forEach(function (b) {
+        b.onclick = function () {
+          if (b.disabled) return;
+          var on = b.getAttribute("aria-pressed") !== "true";
+          if (!multi) box.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          root.dispatchEvent(new Event("answer"));
+        };
+      });
+    });
+    root.querySelectorAll(".numin, textarea").forEach(function (i) { i.addEventListener("input", function () { root.dispatchEvent(new Event("answer")); }); });
+  }
+  function readAns(root, t, key) {
+    if (t.t === "mc") return [].map.call(root.querySelectorAll('.opts[data-k="' + key + '"] .opt[aria-pressed="true"]'), function (b) { return +b.dataset.i; });
+    var el = root.querySelector('[data-k="' + key + '"]');
+    return el ? el.value : "";
+  }
+  function hasAns(t, ans) { return t.t === "mc" ? ans.length > 0 : String(ans).trim() !== ""; }
+  function grade(t, ans) {
+    if (t.t === "mc") {
+      var want = Array.isArray(t.a) ? t.a.slice().sort() : [t.a];
+      var got = ans.slice().sort();
+      return want.length === got.length && want.every(function (v, i) { return v === got[i]; });
+    }
+    if (t.t === "num") {
+      var wantN = Array.isArray(t.a) ? t.a : [t.a];
+      var gotN = parseList(ans, wantN.length);
+      if (gotN.length !== wantN.length || gotN.some(isNaN)) return false;
+      var used = [];
+      return wantN.every(function (w) {
+        var tol = t.tol != null ? t.tol : Math.max(0.005, Math.abs(w) * 0.002);
+        for (var i = 0; i < gotN.length; i++) if (used.indexOf(i) < 0 && Math.abs(gotN[i] - w) <= tol) { used.push(i); return true; }
+        return false;
+      });
+    }
+    return null;
+  }
+  function lock(root, t, key, ok) {
+    if (t.t === "mc") {
+      var right = Array.isArray(t.a) ? t.a : [t.a];
+      root.querySelectorAll('.opts[data-k="' + key + '"] .opt').forEach(function (b) {
+        var i = +b.dataset.i, sel = b.getAttribute("aria-pressed") === "true";
+        b.disabled = true;
+        if (right.indexOf(i) >= 0) b.classList.add("right"); else if (sel) b.classList.add("wrong");
+      });
+    } else {
+      var el = root.querySelector('[data-k="' + key + '"]');
+      if (el) { el.readOnly = true; if (t.t === "num") el.classList.add(ok ? "ok" : "bad"); }
+    }
+  }
+  function solution(t, key) {
+    var r = "", ord = ORD[key] || [0, 1, 2, 3, 4];
+    if (t.t === "num") r = "Richtig: " + (Array.isArray(t.a) ? t.a.map(fmtNum).join(" und ") : fmtNum(t.a)) + (t.unit ? " " + t.unit : "") + ". ";
+    if (t.t === "mc") r = "Richtig: " + (Array.isArray(t.a) ? t.a : [t.a]).map(function (i) { return LETTERS[ord.indexOf(i)]; }).sort().join(" und ") + ". ";
+    return r + (t.ex || "");
+  }
+
+  // ---------- Learn card ----------
+  function learnBox(g) {
+    return '<div class="merke"><b class="h">Merke</b>' + g.merke + "</div>" +
+      '<div class="muster"><b class="h">Musterbeispiel im Buch (' + g.ref + ", S. " + g.page + ")</b><ol>" + g.muster.map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ol></div>" +
+      '<a class="booklink" href="' + bookUrl(g.page) + '" target="_blank" rel="noopener">Im Buch auf S. ' + g.page + " ansehen " + I.ext + "</a>" +
+      '<p class="xs muted">Öffnet Lösungswege 6 auf digi4school (dort angemeldet sein).</p>';
+  }
+
+  // ---------- Home ----------
+  function home() {
+    var st = load(), gs = st.goals || {};
+    var okN = GOALS.filter(function (g) { return gs[g.id] === "ok"; }).length;
+    var weakN = GOALS.filter(function (g) { return gs[g.id] === "weak"; }).length;
+    var rows = [
+      ["check", "Kann ich alles?", "Zu jedem der " + GOALS.length + " Lernziele kurze Aufgaben. Was nicht sitzt, wird mit dem Musterbeispiel erklärt.", okN || weakN ? '<span class="chip">' + okN + "/" + GOALS.length + "</span>" : ""],
+      ["learn", "Lernziele und Musterbeispiele", "Alles nachlesen: Merksätze, Musterbeispiele aus dem Buch mit Seitenzahl", weakN ? '<span class="chip warn">' + weakN + " üben</span>" : ""],
+      ["exam", "Probe-SA", "Realistische Schularbeit mit Teil 1 und Teil 2, 24 Punkten und Note", st.saBest ? '<span class="chip">' + st.saBest + "</span>" : ""]
+    ];
+    show('<div class="intro rise"><h1>Mathe-SA-Trainer</h1><p class="muted small">1. Schularbeit: Lösungswege 6, Kapitel 1 (Potenzen), 3 (nur lineare Ungleichungen), 4 (Funktionen), 5 (Potenz- und Polynomfunktionen) und 8 (Folgen).</p></div>' +
+      '<ul class="rows">' + rows.map(function (r, n) {
+        return '<li class="rise" style="--i:' + (n + 1) + '"><button type="button" class="row" data-mode="' + r[0] + '"><span class="tile">' + I[r[0]] + '</span>' +
+          '<span class="row-text"><strong>' + r[1] + "</strong><span>" + r[2] + "</span></span>" + r[3] + I.chev + "</button></li>";
+      }).join("") + "</ul>" +
+      '<p class="xs muted" style="margin-top:20px">Taschenrechner bzw. Technologie wie in der SA verwenden. Rechne am besten am Papier mit.</p>');
+    app.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.onclick = function () { ({ check: checkSetup, learn: learnList, exam: saIntro })[b.dataset.mode](); };
+    });
+  }
+
+  // ---------- Mode 1: Kann ich alles? ----------
+  var checkFilter = "all";
+  function checkSetup() {
+    var gs = goalState();
+    var chs = [["all", "Alles"]].concat(Object.keys(CH).map(function (c) { return [c, "Kap. " + c]; }));
+    var list = GOALS.filter(function (g) { return checkFilter === "all" || g.ch === checkFilter; });
+    show(top("Kann ich alles?") +
+      '<div class="card rise"><h2>So funktioniert es</h2><p class="muted small" style="margin-top:8px">Zu jedem Lernziel bekommst du zwei Aufgaben. Ist eine falsch, siehst du sofort, wie es geht: mit dem Merksatz und dem Musterbeispiel aus dem Buch. Am Ende weißt du genau, was du noch üben musst.</p>' +
+      '<p class="label" style="margin-top:20px">Was willst du prüfen?</p><div class="filters" style="margin-top:8px;margin-bottom:0" role="group" aria-label="Kapitel">' +
+      chs.map(function (c) { return '<button type="button" class="filter" data-f="' + c[0] + '" aria-pressed="' + (checkFilter === c[0]) + '">' + c[1] + "</button>"; }).join("") + "</div>" +
+      '<p class="small muted" style="margin-top:12px">' + list.length + " Lernziele, ca. " + list.length * 2 + " Aufgaben" + (checkFilter !== "all" ? ": " + CH[checkFilter] : "") + "</p></div>" +
+      '<div class="actions"><button type="button" class="btn btn-primary" id="go">Los geht’s</button>' +
+      (GOALS.some(function (g) { return gs[g.id] === "weak"; }) ? '<button type="button" class="btn btn-secondary" id="weak">Nur Schwächen</button>' : "") + "</div>");
+    app.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { checkFilter = b.dataset.f; checkSetup(); }; });
+    app.querySelector("#go").onclick = function () { checkRun(list, 2); };
+    var w = app.querySelector("#weak");
+    if (w) w.onclick = function () { checkRun(GOALS.filter(function (g) { return gs[g.id] === "weak"; }), 2); };
+  }
+  function checkRun(goals, perGoal) {
+    var plan = goals.map(function (g) { return { g: g, tasks: perGoal ? shuffle(g.tasks).slice(0, perGoal) : g.tasks.slice() }; });
+    var total = plan.reduce(function (n, p) { return n + p.tasks.length; }, 0);
+    var gi = 0, ti = 0, done = 0, goalOk = true, results = [];
+    function draw() {
+      if (gi >= plan.length) return finish();
+      var p = plan[gi], t = p.tasks[ti], key = "c" + done;
+      show(top("Kann ich alles?", "Lernziel " + (gi + 1) + " von " + plan.length) + bar(done, total) +
+        '<div class="card rise" id="tc"><p class="label">Kap. ' + p.g.ch + " · " + CH[p.g.ch] + '</p><p class="small muted" style="margin-top:4px">' + p.g.name + "</p>" + taskHtml(t, key) +
+        '<div id="fb"></div></div><div class="actions" id="act"><button type="button" class="btn btn-primary" id="chk" disabled>Prüfen</button></div>');
+      var card = app.querySelector("#tc"), chk = app.querySelector("#chk");
+      bindTask(card);
+      card.addEventListener("answer", function () { chk.disabled = !hasAns(t, readAns(card, t, key)); });
+      var inp = card.querySelector(".numin");
+      if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !chk.disabled) chk.click(); });
+      chk.onclick = function () {
+        var ok = grade(t, readAns(card, t, key));
+        lock(card, t, key, ok);
+        if (!ok) goalOk = false;
+        app.querySelector("#fb").innerHTML = '<div class="feedback ' + (ok ? "ok" : "bad") + '"><strong>' + (ok ? "Richtig!" : "Noch nicht.") + '</strong><div class="sol">' + solution(t, key) + "</div></div>" +
+          (ok ? "" : '<button type="button" class="btn btn-secondary toggle-learn" id="tl">So geht’s: Musterbeispiel</button><div id="lb"></div>');
+        var tl = app.querySelector("#tl");
+        if (tl) tl.onclick = function () { app.querySelector("#lb").innerHTML = learnBox(p.g); tl.remove(); };
+        var last = ti + 1 >= p.tasks.length && gi + 1 >= plan.length;
+        app.querySelector("#act").innerHTML = '<button type="button" class="btn btn-primary" id="nx">' + (last ? "Zum Ergebnis" : "Weiter") + "</button>";
+        var nx = app.querySelector("#nx"); nx.focus({ preventScroll: true });
+        nx.onclick = function () {
+          done++; ti++;
+          if (ti >= p.tasks.length) { setGoal(p.g.id, goalOk ? "ok" : "weak"); results.push([p.g, goalOk]); gi++; ti = 0; goalOk = true; }
+          draw();
+        };
+      };
+    }
+    function finish() {
+      var okN = results.filter(function (r) { return r[1]; }).length;
+      var weak = results.filter(function (r) { return !r[1]; });
+      show(top("Kann ich alles?") + '<div class="card rise"><p class="label">Ergebnis</p><p class="score">' + okN + '<span class="muted" style="font-size:26px"> / ' + results.length + "</span></p>" +
+        '<p class="muted small" style="margin-top:8px">' + (weak.length ? "Lernziele sitzen. Diese solltest du dir mit dem Musterbeispiel noch einmal ansehen:" : "Alle Lernziele sitzen. Mach zur Kontrolle eine Probe-SA!") + "</p></div>" +
+        (weak.length ? '<ul class="goals" style="margin-top:16px">' + weak.map(function (r) { return '<li><button type="button" class="goal" data-g="' + r[0].id + '"><span class="st weak">!</span><span class="gt"><b>Kap. ' + r[0].ch + "</b> · " + r[0].name + "</span>" + I.chev + "</button></li>"; }).join("") + "</ul>" : "") +
+        '<div class="actions">' + (weak.length ? '<button type="button" class="btn btn-primary" id="again">Schwächen nochmal</button>' : '<button type="button" class="btn btn-primary" id="sa">Zur Probe-SA</button>') + '<button type="button" class="btn btn-secondary" id="fin">Fertig</button></div>');
+      app.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { learnView(goalById(b.dataset.g), function () { finish(); }); }; });
+      var ag = app.querySelector("#again"); if (ag) ag.onclick = function () { checkRun(weak.map(function (r) { return r[0]; }), 0); };
+      var sa = app.querySelector("#sa"); if (sa) sa.onclick = saIntro;
+      app.querySelector("#fin").onclick = home;
+    }
+    draw();
+  }
+
+  // ---------- Mode 2: Lernziele und Musterbeispiele ----------
+  function learnList() {
+    var gs = goalState(), h = top("Lernziele und Musterbeispiele");
+    Object.keys(CH).forEach(function (c) {
+      h += '<p class="label ch-head">Kapitel ' + c + " · " + CH[c] + '</p><ul class="goals">' + GOALS.filter(function (g) { return g.ch === c; }).map(function (g) {
+        var s = gs[g.id];
+        return '<li><button type="button" class="goal" data-g="' + g.id + '"><span class="st ' + (s || "") + '">' + (s === "ok" ? "✓" : s === "weak" ? "!" : "") + '</span><span class="gt">' + g.name + "</span>" + I.chev + "</button></li>";
+      }).join("") + "</ul>";
+    });
+    show(h + '<p class="xs muted" style="margin-top:20px">✓ = sitzt, ! = noch üben (aus „Kann ich alles?“)</p>');
+    app.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { learnView(goalById(b.dataset.g), learnList); }; });
+  }
+  function learnView(g, back) {
+    show('<div class="top"><button type="button" class="back" id="bk">' + I.back + "Zurück</button></div>" +
+      '<div class="card rise"><p class="label">Kap. ' + g.ch + " · " + CH[g.ch] + "</p><h2>" + g.name + "</h2>" + learnBox(g) + "</div>" +
+      '<div class="actions"><button type="button" class="btn btn-primary" id="pr">Jetzt üben (' + g.tasks.length + " Aufgaben)</button></div>");
+    app.querySelector("#bk").onclick = back;
+    app.querySelector("#pr").onclick = function () { checkRun([g], 0); };
+  }
+
+  // ---------- Mode 3: Probe-SA ----------
+  var timerId = null;
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function saIntro() {
+    var st = load(), timed = true;
+    show(top("Probe-SA") + '<div class="card rise"><h2>Wie eine echte Schularbeit</h2><ul class="info-list">' +
+      "<li><b>Teil 1:</b> 12 Grundkompetenz-Aufgaben, je 1 Punkt</li><li><b>Teil 2:</b> 3 Aufgaben mit je 4 Teilaufgaben, je 1 Punkt</li>" +
+      "<li>24 Punkte, ungefähre Note am Ende: ab 21 Sehr gut, ab 18 Gut, ab 15 Befriedigend, ab 12 Genügend</li><li>100 Minuten, Taschenrechner erlaubt. Rechne am Papier und trag die Ergebnisse hier ein.</li></ul>" +
+      '<label class="check-row"><input type="checkbox" id="tm" checked> Mit 100-Minuten-Uhr</label></div>' +
+      '<ul class="rows" style="margin-top:16px">' + ["A", "B"].map(function (v, n) {
+        var best = (st.sa || {})[v];
+        return '<li class="rise" style="--i:' + (n + 1) + '"><button type="button" class="row" data-v="' + v + '"><span class="tile">' + I.exam + '</span><span class="row-text"><strong>' + SA[v].name + "</strong><span>" + (v === "A" ? "Potenzen, Funktionen, Folgen" : "mit Kostenfunktion und Mietwagen") + "</span></span>" + (best ? '<span class="chip">' + best + "</span>" : "") + I.chev + "</button></li>";
+      }).join("") + "</ul>");
+    app.querySelector("#tm").onchange = function () { timed = this.checked; };
+    app.querySelectorAll("[data-v]").forEach(function (b) { b.onclick = function () { saRun(b.dataset.v, timed); }; });
+  }
+  function saRun(v, timed) {
+    var sa = SA[v], all = [], n = 0, h = "";
+    var t1 = sa.parts[0], t2 = sa.parts[1];
+    h += '<p class="label part-head">Teil 1 · 12 Punkte</p>';
+    t1.items.forEach(function (t) { n++; var key = "s" + all.length; all.push(t); t._key = key; h += '<div class="card task" data-task="' + key + '"><div class="tn"><b>Aufgabe ' + n + '</b><span class="pts">1 Punkt</span></div>' + taskHtml(t, key) + '<div class="out"></div></div>'; });
+    h += '<p class="label part-head">Teil 2 · 12 Punkte</p>';
+    t2.groups.forEach(function (gr) {
+      n++;
+      h += '<div class="card task"><div class="tn"><b>Aufgabe ' + n + " · " + gr.title + '</b><span class="pts">4 Punkte</span></div><p class="small" style="margin-top:8px">' + gr.ctx + "</p>";
+      gr.sub.forEach(function (t) { var key = "s" + all.length; all.push(t); t._key = key; h += '<div class="sub" data-task="' + key + '">' + taskHtml(t, key) + '<div class="out"></div></div>'; });
+      h += "</div>";
+    });
+    show('<div class="sa-bar"><button type="button" class="back" data-home style="min-height:36px">' + I.back + "</button><b>" + sa.name + '</b><span class="timer" id="tmr">' + (timed ? "100:00" : "") + "</span></div>" +
+      '<div id="result"></div>' + h + '<div class="actions"><button type="button" class="btn btn-primary" id="sub">Abgeben</button></div>');
+    var submitted = false;
+    leaveGuard = function () { return submitted || window.confirm("Probe-SA abbrechen? Deine Antworten gehen verloren."); };
+    app.querySelectorAll("[data-task]").forEach(function (el) { bindTask(el); });
+    var end = Date.now() + 100 * 60000, tmr = app.querySelector("#tmr");
+    if (timed) timerId = setInterval(function () {
+      var left = Math.max(0, end - Date.now()), m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+      tmr.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+      tmr.classList.toggle("low", left < 10 * 60000);
+      if (left <= 0) { stopTimer(); submit(true); }
+    }, 1000);
+    app.querySelector("#sub").onclick = function () {
+      var empty = all.filter(function (t) { var el = app.querySelector('[data-task="' + t._key + '"]'); return !hasAns(t, readAns(el, t, t._key)); }).length;
+      if (empty && !window.confirm(empty + (empty === 1 ? " Aufgabe ist" : " Aufgaben sind") + " noch leer. Trotzdem abgeben?")) return;
+      submit(false);
+    };
+    function submit(timeUp) {
+      submitted = true; leaveGuard = null; stopTimer();
+      tmr.textContent = timeUp ? "Zeit um" : "abgegeben";
+      all.forEach(function (t) {
+        var el = app.querySelector('[data-task="' + t._key + '"]'), ans = readAns(el, t, t._key), out = el.querySelector(".out");
+        var g = goalById(t.goal), link = g ? ' <button type="button" class="booklink" style="border:0;background:none;padding:0;cursor:pointer" data-lg="' + g.id + '">Lernziel: ' + g.name + " →</button>" : "";
+        if (t.t === "open") {
+          lock(el, t, t._key, null);
+          out.innerHTML = '<div class="feedback ok"><strong>Musterlösung</strong><div class="sol">' + t.ex + '</div></div><label class="selfcheck"><input type="checkbox" data-self> Hatte ich richtig (1 Punkt)</label>' + link;
+          t._pts = 0;
+        } else {
+          var ok = grade(t, ans); t._pts = ok ? 1 : 0;
+          lock(el, t, t._key, ok);
+          out.innerHTML = '<p class="res ' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ 1 Punkt" : "✗ 0 Punkte") + "</p>" + (ok ? "" : '<div class="feedback bad"><div class="sol">' + solution(t, t._key) + "</div></div>" + link);
+        }
+      });
+      app.querySelectorAll("[data-self]").forEach(function (c) { c.onchange = score; });
+      app.querySelectorAll("[data-lg]").forEach(function (b) { b.onclick = function () { learnView(goalById(b.dataset.lg), function () { saIntro(); }); }; });
+      app.querySelector("#sub").outerHTML = '<button type="button" class="btn btn-primary" id="fin">Fertig</button>';
+      app.querySelector("#fin").onclick = home;
+      score();
+      window.scrollTo(0, 0);
+    }
+    function score() {
+      var p = 0;
+      all.forEach(function (t) { if (t.t === "open") { var c = app.querySelector('[data-task="' + t._key + '"] [data-self]'); if (c && c.checked) p++; } else p += t._pts || 0; });
+      var st = load(), best = st.sa || {};
+      var prev = best[v] ? parseInt(best[v], 10) : -1;
+      if (p > prev) { best[v] = p + "/" + SA_TOTAL; save("sa", best); save("saBest", p + "/" + SA_TOTAL); }
+      app.querySelector("#result").innerHTML = '<div class="card rise"><p class="label">Ergebnis' + (timeLeftText()) + '</p><p class="score">' + p + '<span class="muted" style="font-size:26px"> / ' + SA_TOTAL + '</span></p><p class="grade">' + saGrade(p) + '</p>' +
+        '<p class="muted small" style="margin-top:8px">Hake bei den offenen Aufgaben selbst ab, ob du die Musterlösung hattest. Falsche Aufgaben haben einen Link zum passenden Lernziel. Der Notenschlüssel ist nur ungefähr.</p></div>';
+    }
+    function timeLeftText() { return ""; }
+  }
+
+  if (location.hash === "#test") window.__mt = { GOALS: GOALS, SA: SA, grade: grade, parseList: parseList };
+  home();
+})();
+</script>
+</body>
+</html>
