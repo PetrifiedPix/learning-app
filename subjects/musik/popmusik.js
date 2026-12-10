@@ -1,0 +1,30 @@
+// Musik 6a, Test 1: Populäre Musik – Rock und Pop (Merkmale, Band, Leadsheet, Formteile)
+// Each card: ["Begriff", "Erklärung", "optional note"]
+addTopic({
+  labels: ["Begriff", "Erklärung"],
+  unit: ["Begriff", "Begriffe", "Begriffen"],
+  cards: [
+    ["Merkmale populärer Musik", "Meistens Bands, oft Gesang, kein Werkcharakter, mehrere Urheber, einfach und einprägsam, feste Strukturen"],
+    ["Kein Werkcharakter", "Kein festes, fertig ausgeschriebenes Kunstwerk wie eine Symphonie; jede Aufführung darf anders sein"],
+    ["Melodik und Rhythmik im Pop", "Einfach und einprägsam: man will tanzen und mitsingen"],
+    ["Gesang", "Frontman; entertaint das Publikum mit direkter Ansprache, Bewegung und Show"],
+    ["E-Gitarre", "Rhythmische Begleitmuster, melodische Gegenstimme und Soloparts"],
+    ["Keyboard", "Rhythmische Begleitung und Harmonik"],
+    ["E-Bass", "Harmonische Grundlage"],
+    ["Drumset", "Grundbeat und Groove; setzt Akzente und Breaks"],
+    ["Zusätzliche Musiker", "Bläser (Saxofon, Trompete, Posaune) und Backgroundsänger"],
+    ["Leadsheet", "Vereinfachte Notation: Melodie mit Text und Harmonien in Akkordsymbolschrift"],
+    ["Wofür ein Leadsheet?", "Zum spontanen Spielen und Begleiten; lässt Interpretationsfreiheit (z. B. Instrumentierung)"],
+    ["Was fehlt im Leadsheet?", "Rhythmen für Schlagzeug, Gitarre, Bass und Keyboard; Tempo und Dynamik"],
+    ["Break", "Die Band spielt kurz nicht", "Sonderteil"],
+    ["Solo", "Ein Instrument übernimmt die Hauptrolle", "Sonderteil"],
+    ["Intro", "Einleitung des Songs"],
+    ["Strophe (Verse)", "Teil mit wechselndem Text und gleicher Melodie"],
+    ["Prechorus", "Verbindet die Strophe mit dem Refrain"],
+    ["Refrain (Chorus)", "Wiederkehrender, einprägsamer Hauptteil"],
+    ["Bridge", "Zwischenteil; Überleitung zum Refrain"],
+    ["Interlude", "Zwischenteil"],
+    ["Outro", "Schluss des Songs"],
+    ["Akkordfolge 1 – 5 – 6 – 4", "Dreiklänge, die sehr oft in Popsongs vorkommen", "In C-Dur: C – G – a – F"],
+  ],
+});

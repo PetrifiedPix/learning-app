@@ -100,6 +100,21 @@ window.SUBJECTS = [
     ],
   },
   {
+    id: "musik",
+    name: "Musik",
+    short: "Mu",
+    color: "#A87C8C",
+    blurb: "Pop und Rock, Filmmusik und der Walkürenritt im Film",
+    topics: [
+      { id: "trainer", group: "Trainer", name: "Musik-Trainer", blurb: "Prüfungsfragen, Zuordnen, Abläufe und Lückentexte", page: "subjects/musik/pages/musik-trainer.html" },
+
+      { id: "popmusik", short: "1", group: "Test 1", name: "Pop und Rock", blurb: "Merkmale, Band, Leadsheet, Songaufbau", file: "subjects/musik/popmusik.js" },
+      { id: "filmmusik", short: "2", group: "Test 1", name: "Techniken der Filmmusik", blurb: "Mickey-Mousing, Underscoring, Leitmotiv", file: "subjects/musik/filmmusik.js" },
+      { id: "geschichte-filmmusik", short: "3", group: "Test 1", name: "Geschichte der Filmmusik", blurb: "Vom Kinematographen zum Tonfilm", file: "subjects/musik/geschichte-filmmusik.js" },
+      { id: "walkuerenritt", short: "4", group: "Test 1", name: "Der Walkürenritt im Film", blurb: "Musikzitat, Apocalypse Now, Mein Name ist Nobody", file: "subjects/musik/walkuerenritt.js" },
+    ],
+  },
+  {
     id: "latein",
     name: "Latein",
     short: "La",
