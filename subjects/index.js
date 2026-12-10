@@ -107,6 +107,7 @@ window.SUBJECTS = [
     blurb: "Pop und Rock, Filmmusik und der Walkürenritt im Film",
     topics: [
       { id: "trainer", group: "Trainer", name: "Musik-Trainer", blurb: "Prüfungsfragen, Zuordnen, Abläufe und Lückentexte", page: "subjects/musik/pages/musik-trainer.html" },
+      { id: "doomscrollen", group: "Trainer", name: "Musik doomscrollen", blurb: "5 kurze Videos zum Teststoff, zum Durchwischen", page: "subjects/musik/pages/doomscrollen.html" },
 
       { id: "popmusik", short: "1", group: "Test 1", name: "Pop und Rock", blurb: "Merkmale, Band, Leadsheet, Songaufbau", file: "subjects/musik/popmusik.js" },
       { id: "filmmusik", short: "2", group: "Test 1", name: "Techniken der Filmmusik", blurb: "Mickey-Mousing, Underscoring, Leitmotiv", file: "subjects/musik/filmmusik.js" },
